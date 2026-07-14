@@ -21,3 +21,9 @@ Everything you create is saved automatically in your browser. Use **💾 Save** 
 - **Light & dark** pastel themes.
 
 Built as a single self-contained HTML file — no build step, no dependencies to install.
+
+## Author & copyright
+
+Created by **Anna G Sandford**.
+
+Copyright © 2026 Anna G Sandford. All rights reserved. See [LICENSE](LICENSE) for terms.

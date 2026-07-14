@@ -1,8 +1,14 @@
 <!DOCTYPE html>
+<!--
+  Chronicle — Worlds & Calendars for Storytellers
+  Copyright © 2026 Anna G Sandford. All rights reserved.
+-->
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="author" content="Anna G Sandford" />
+<meta name="copyright" content="© 2026 Anna G Sandford. All rights reserved." />
 <title>Chronicle — Worlds &amp; Calendars for Storytellers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -587,7 +593,7 @@ function render(){renderChrome();document.documentElement.setAttribute("data-the
   $("#app").innerHTML=A()?universeHTML():homeHTML();
   if(focusSel){const el=$(focusSel);if(el){el.focus();if(el.isContentEditable){const r=document.createRange();r.selectNodeContents(el);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);}}focusSel=null;}}
 function renderChrome(){$("#ver").textContent="v"+VERSION;
-  $("#footer").innerHTML=`Chronicle <b>v${VERSION}</b> · autosaves in your browser. Use <b>💾 Save</b> to keep a copy (with images) as a file. 🌸`;
+  $("#footer").innerHTML=`Chronicle <b>v${VERSION}</b> · autosaves in your browser. Use <b>💾 Save</b> to keep a copy (with images) as a file. 🌸<br>© 2026 Anna G Sandford · All rights reserved.`;
   const t=$("#tools");const ft=fileHandle?`<span class="filetag">💾 ${esc(fileHandle.name)}</span>`:"";
   if(A())t.innerHTML=`<button class="btn sm ghost" data-act="home">🏠 All worlds</button>${ft}<button class="btn icon sm ghost" data-act="savefile" title="Save to file">💾</button><button class="btn icon sm ghost" data-act="theme" title="Light / dark">${state.theme==="light"?"🌙":"☀️"}</button>`;
   else t.innerHTML=`${ft}<button class="btn icon sm ghost" data-act="theme" title="Light / dark">${state.theme==="light"?"🌙":"☀️"}</button><button class="btn sm ghost" data-act="openfile">📂 Open</button><button class="btn sm ghost" data-act="savefile">💾 Save</button>`;}
