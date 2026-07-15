@@ -128,6 +128,42 @@ h1,h2,h3,h4,.display{font-family:'Fredoka',sans-serif;font-weight:600;letter-spa
 .daycell.present .daynum{color:var(--blush)}
 .dayev{font-size:11px;font-weight:700;padding:2px 6px;border-radius:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}
 .daymore{font-size:10.5px;color:var(--ink-faint);font-weight:700;padding-left:2px}
+.ghost{opacity:.48;filter:grayscale(.4);font-style:italic}
+.reorder-list{display:flex;flex-direction:column;gap:8px;max-width:520px}
+.ro-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border:2px solid var(--border);border-radius:13px;background:var(--panel-2);cursor:grab}
+.ro-item.drag{opacity:.4}.ro-item.over{border-color:var(--lav);border-style:dashed}
+.ro-item .ro-grip{color:var(--ink-faint);font-size:15px}
+.ro-item .ro-dot{width:16px;height:16px;border-radius:50%;flex:none}
+.ro-item .ron{font-family:'Fredoka';font-weight:600;font-size:15px}
+.tt-layout{display:grid;grid-template-columns:260px 1fr 260px;gap:16px;align-items:start}
+@media(max-width:900px){.tt-layout{grid-template-columns:1fr}}
+.tt-side{background:var(--panel);border:2px solid var(--border);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.tt-sh{font-family:'Fredoka';font-weight:700;font-size:14px;margin-bottom:12px}
+.tt-list{display:flex;flex-direction:column;gap:8px;max-height:600px;overflow:auto}
+.tb-pick{display:flex;align-items:center;gap:10px;padding:8px;border:2px solid var(--border);border-radius:11px;background:var(--panel-2)}
+.tb-pick.on{border-color:var(--grape);background:var(--grape-s)}
+.tb-pi{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:16px;flex:none}
+.tb-pt{font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-pd{font-size:11px;color:var(--ink-faint);font-weight:700}
+.tt-center{padding:0;min-height:520px;overflow:hidden}
+.tt-scroll{max-height:720px;overflow:auto}
+.tb-canvas{position:relative;padding:16px 12px 16px 96px}
+.tb-axis{position:absolute;left:86px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--border-strong)}
+.tb-mk{position:absolute;left:8px;transform:translateY(-50%);font-weight:800;white-space:nowrap}
+.tb-yr{font-family:'Fredoka';font-size:13px;color:var(--ink);background:var(--panel);padding:2px 6px;border-radius:6px;border:2px solid var(--border-strong)}
+.tb-mo{font-size:10px;color:var(--ink-faint);text-transform:uppercase;left:48px}
+.tb-dot{position:absolute;left:86px;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--panel);box-shadow:0 2px 5px rgba(0,0,0,.3);z-index:2}
+.tb-ev{position:absolute;left:104px;right:10px;border:2px solid var(--border);border-left:4px solid;border-radius:11px;background:var(--panel);padding:8px 11px;cursor:pointer;transition:.12s;box-shadow:0 3px 8px -4px rgba(0,0,0,.25)}
+.tb-ev:hover{transform:translateX(2px);box-shadow:var(--shadow)}
+.tb-ev.sel{box-shadow:0 0 0 3px var(--lav)}
+.tb-et{font-family:'Fredoka';font-weight:600;font-size:14px;line-height:1.2}
+.tb-ed{font-size:11px;color:var(--ink-faint);font-weight:700;margin-top:2px}
+.tb-selhead{font-family:'Fredoka';font-weight:700;font-size:15px;padding-bottom:10px;margin-bottom:10px;border-bottom:2px dashed var(--border);display:flex;flex-direction:column;gap:2px}
+.tb-selhead span{font-size:12px;color:var(--ink-faint);font-weight:700}
+.tb-crow{display:flex;align-items:center;gap:9px;padding:8px 6px;border-radius:9px;cursor:pointer;transition:.12s}
+.tb-crow:hover{background:var(--panel-sunk)}
+.tb-crow.inv{background:var(--lav-s)}
+.tb-age{font-family:'Fredoka';font-weight:700;font-size:13px;color:var(--accent)}
 .present-star{position:absolute;top:5px;right:6px;font-size:12px}
 .addhint{position:absolute;bottom:6px;right:8px;font-size:16px;color:var(--lav);opacity:0;transition:.13s;font-weight:700}
 .daycell:hover .addhint{opacity:.9}
@@ -157,6 +193,15 @@ h1,h2,h3,h4,.display{font-family:'Fredoka',sans-serif;font-weight:600;letter-spa
 .hg .hg-cell{cursor:pointer;transition:.1s}
 .hg .hg-cell:hover{background:var(--lav-s)}
 .hg .hg-cell.present-col{background:rgba(255,157,196,.05)}
+.ribbon{position:relative;height:92px;margin-bottom:16px;border:2px solid var(--border);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.rb-cap{position:absolute;top:6px;left:12px;font-family:'Fredoka';font-weight:700;font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.5px}
+.rb-line{position:absolute;left:14px;right:14px;top:50%;height:3px;border-radius:3px;background:var(--border-strong)}
+.rb-tick{position:absolute;bottom:5px;transform:translateX(-50%);font-size:9.5px;font-weight:800;color:var(--ink-faint);text-transform:uppercase;white-space:nowrap}
+.rb-item{position:absolute;top:0;bottom:0;width:0}
+.rb-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 2px 5px rgba(0,0,0,.3);cursor:pointer;position:absolute;top:50%;left:0;transform:translate(-50%,-50%);z-index:3}
+.rb-lbl{position:absolute;left:0;transform:translateX(-50%);font-size:10.5px;font-weight:700;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis;cursor:pointer;background:var(--panel-2);border:1px solid var(--border);border-radius:6px;padding:1px 6px;z-index:2}
+.rb-lbl.up{bottom:calc(50% + 11px)}.rb-lbl.down{top:calc(50% + 11px)}
+.rb-lbl:hover{z-index:9;background:var(--lav-s);border-color:var(--lav);max-width:none}
 .tchip{font-size:11px;font-weight:700;border-radius:7px;padding:3px 6px;margin-bottom:3px;cursor:pointer;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tchip.big{white-space:normal}
 
@@ -194,6 +239,7 @@ h1,h2,h3,h4,.display{font-family:'Fredoka',sans-serif;font-weight:600;letter-spa
 .day-tl .hours .hr{height:48px;font-size:10.5px;color:var(--ink-faint);font-weight:800;text-align:right;padding:3px 9px 0 0;border-bottom:1px solid var(--border);text-transform:uppercase}
 .day-track{flex:1;position:relative;background-image:linear-gradient(var(--border) 1px,transparent 1px);background-size:100% 48px;cursor:crosshair}
 .tl-block{position:absolute;left:6px;right:6px;border-radius:9px;padding:5px 8px;font-size:12px;font-weight:700;overflow:hidden;cursor:pointer;box-shadow:0 3px 8px -3px rgba(0,0,0,.25);border-left:4px solid}
+.tl-block .tl-body{font-size:11px;font-weight:600;opacity:.82;margin-top:3px;line-height:1.4;white-space:pre-wrap}
 .tl-sel{position:absolute;left:4px;right:4px;background:var(--lav-s);border:2px dashed var(--lav);border-radius:9px;pointer-events:none;z-index:6}
 
 /* YEAR GRID — months on LEFT, no overlap, rows grow */
@@ -325,6 +371,7 @@ input[type=color]{padding:3px;height:46px;cursor:pointer}
 .rte-tools button{border:none;background:var(--panel);border-radius:8px;width:34px;height:32px;cursor:pointer;font-family:'Fredoka';font-weight:700;font-size:14px;color:var(--ink);transition:.12s;display:grid;place-items:center}
 .rte-tools button:hover{background:var(--lav-s)}
 .rte-tools .hl{width:24px;height:24px;border-radius:7px;border:2px solid rgba(0,0,0,.08)}
+.rte-tools .hl-none{width:auto;min-width:28px;background:var(--panel);color:var(--ink-soft);font-size:13px}
 .rte-tools .sep{width:2px;background:var(--border);margin:2px 3px}
 .rte{min-height:150px;max-height:340px;overflow:auto;border:2px solid var(--border);border-radius:0 0 12px 12px;padding:14px;background:var(--panel-2);font-weight:600;line-height:1.6;font-size:14.5px}
 .rte:focus{outline:none;border-color:var(--lav)}
@@ -407,6 +454,7 @@ input[type=color]{padding:3px;height:46px;cursor:pointer}
       <div class="field"><label>Category</label><input id="eCat" placeholder="Festival, Battle…" /></div>
     </div>
     <div class="field"><label>Timeline (for the Year view)</label><select id="eTimeline"></select></div>
+    <div class="field"><label>Show this event in</label><div class="multiselect"><span class="mstag" id="eInCal"><span class="dot" style="background:var(--sky)"></span>🗓️ Calendar</span><span class="mstag" id="eOnTl"><span class="dot" style="background:var(--grape)"></span>📜 Timeline thread</span></div></div>
     <div class="field"><div class="sublabel">Starts</div>
       <div class="row4"><input id="eDay" type="number" min="1" placeholder="Day" /><select id="eMonth"></select><input id="eYear" type="number" placeholder="Yr" /><select id="eHour"></select></div></div>
     <div class="field"><div class="sublabel">Ends — optional (for multi-day or timed events)</div>
@@ -505,13 +553,33 @@ input[type=color]{padding:3px;height:46px;cursor:pointer}
   <div class="mfoot"><button class="btn ghost" id="lightDelete" style="margin-right:auto">🗑 Remove</button><button class="btn lav" id="lightSave">Save</button></div>
 </div></div>
 
+<!-- TIMELINE EDITOR -->
+<div class="overlay" id="ovTl"><div class="modal slim">
+  <div class="mhead"><h3 id="tlTitle">🧵 New timeline</h3><button class="btn icon sm ghost" data-close="ovTl">✕</button></div>
+  <div class="mbody">
+    <div class="field"><label>Name</label><input id="tlName" placeholder="e.g. Seraphina's arc, The Long War…" /></div>
+    <div class="field"><label>Emoji &amp; colour</label>
+      <div class="avatar-picker">
+        <div class="apbox" style="width:60px;height:60px"><input id="tlEmoji" maxlength="6" placeholder="🧵" style="font-size:30px" /></div>
+        <div class="apside"><div class="swatches" id="tlSwatch"></div></div>
+      </div></div>
+    <div class="row2">
+      <div class="field"><label id="tlStartLbl">Starts in year</label><input id="tlStart" type="number" placeholder="e.g. 1042" /></div>
+      <div class="field"><label id="tlEndLbl">Ends in year (optional)</label><input id="tlEnd" type="number" placeholder="blank = ongoing" /></div>
+    </div>
+    <div class="hint">The timeline only appears in the Year view for years inside this range — so a finished storyline won't clutter later years. Leave the start blank to always show it.</div>
+  </div>
+  <div class="mfoot"><button class="btn ghost" id="tlDelete" style="margin-right:auto;display:none">🗑 Delete timeline</button>
+    <button class="btn ghost" data-close="ovTl">Cancel</button><button class="btn sky" id="tlSave">Save</button></div>
+</div></div>
+
 <input type="file" id="fileInput" accept="application/json,.json" style="display:none" />
 <input type="file" id="imgInput" accept="image/*" style="display:none" />
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
-const VERSION="1.5";
+const VERSION="1.6";
 const LS="chronicle.v2";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -541,10 +609,11 @@ function defaultCalendar(){return{yearName:"Year",monthName:"Month",era:"",seaso
 function newUniverse(name,tag,emoji,color,image){const cal=defaultCalendar();
   return{id:uid(),name,tag:tag||"",emoji:emoji||"🌍",image:image||null,color:color||PALETTE[1].c,
     calendar:cal,fields:DEFAULT_FIELDS(),characters:[],events:[],monthNotes:{},
-    timelines:[{id:uid(),name:"Main timeline",color:PALETTE[1].c}],
+    timelines:[{id:uid(),name:"Main timeline",emoji:"🧵",color:PALETTE[1].c,startYear:null,endYear:null}],
+    customOrders:[],charSort:"eldest",tlSel:null,
     present:{y:cal.startYear,m:0,d:1},cursor:{y:cal.startYear,m:0,d:1},mode:"month",tab:"calendar",charView:null};}
 function newCharacter(name){return{id:uid(),name:name||"",color:randCol(),emoji:"",avatar:null,birthday:null,death:null,
-  values:{},extraFields:[],gallery:[],noteFolders:[{id:uid(),name:"General",notes:[]}],activeFolder:null};}
+  values:{},extraFields:[],hiddenFields:[],fieldOrder:[],gallery:[],noteFolders:[{id:uid(),name:"General",notes:[]}],activeFolder:null};}
 
 let state={universes:[],activeId:null,theme:"light"};
 let fileHandle=null,fileTimer=null;
@@ -554,11 +623,15 @@ async function writeFile(){try{const w=await fileHandle.createWritable();await w
 function load(){try{const r=localStorage.getItem(LS);if(r){Object.assign(state,JSON.parse(r));return true;}}catch(e){}return false;}
 function migrate(){(state.universes||[]).forEach(u=>{const c=u.calendar;
   if(!c.monthName)c.monthName="Month";if(u.image===undefined)u.image=null;if(u.charView===undefined)u.charView=null;
-  if(!u.timelines||!u.timelines.length)u.timelines=[{id:uid(),name:"Main timeline",color:PALETTE[1].c}];
+  if(!u.timelines||!u.timelines.length)u.timelines=[{id:uid(),name:"Main timeline",emoji:"🧵",color:PALETTE[1].c,startYear:null,endYear:null}];
+  u.timelines.forEach(t=>{if(t.emoji===undefined)t.emoji="🧵";if(t.startYear===undefined)t.startYear=null;if(t.endYear===undefined)t.endYear=null;});
+  if(!u.customOrders)u.customOrders=[];if(!u.charSort)u.charSort="eldest";if(u.tlSel===undefined)u.tlSel=null;
   const defTl=u.timelines[0].id;
-  (u.events||[]).forEach(ev=>{if(ev.time===undefined)ev.time=null;if(ev.end===undefined)ev.end=null;if(ev.endTime===undefined)ev.endTime=null;if(!ev.timeline)ev.timeline=defTl;});
+  (u.events||[]).forEach(ev=>{if(ev.time===undefined)ev.time=null;if(ev.end===undefined)ev.end=null;if(ev.endTime===undefined)ev.endTime=null;if(!ev.timeline)ev.timeline=defTl;
+    if(ev.inCalendar===undefined)ev.inCalendar=true;if(ev.onTimeline===undefined)ev.onTimeline=false;});
   (u.characters||[]).forEach(ch=>{if(ch.avatar===undefined)ch.avatar=null;if(!ch.gallery)ch.gallery=[];
     if(ch.death===undefined)ch.death=null;if(!ch.extraFields)ch.extraFields=[];if(!ch.values)ch.values={};
+    if(!ch.hiddenFields)ch.hiddenFields=[];if(!ch.fieldOrder)ch.fieldOrder=[];
     if(!ch.noteFolders)ch.noteFolders=[{id:uid(),name:"General",notes:[]}];if(ch.activeFolder===undefined)ch.activeFolder=null;});});}
 const A=()=>state.universes.find(u=>u.id===state.activeId);
 
@@ -624,9 +697,10 @@ function universeHTML(){const u=A();const p=pal(u.color);const tab=u.tab||"calen
     <div class="tabs">
       <button class="${tab==="calendar"?"active":""}" data-act="tab" data-tab="calendar">🗓️ Calendar</button>
       <button class="${tab==="characters"?"active":""}" data-act="tab" data-tab="characters">🧝 Characters</button>
+      <button class="${tab==="timeline"?"active":""}" data-act="tab" data-tab="timeline">📜 Timeline</button>
       <button class="${tab==="world"?"active":""}" data-act="tab" data-tab="world">🌗 World</button>
     </div></div>`;
-  let body= tab==="calendar"?calendarHTML(): tab==="characters"? (u.charView?charDocHTML(u.characters.find(c=>c.id===u.charView)):charactersHTML()) : worldHTML();
+  let body= tab==="calendar"?calendarHTML(): tab==="characters"? (u.charView?charDocHTML(u.characters.find(c=>c.id===u.charView)):charactersHTML()) : tab==="timeline"?timelineTabHTML() : worldHTML();
   return head+body;}
 
 /* ---- CALENDAR ---- */
@@ -646,18 +720,29 @@ function calendarHTML(){const u=A();const mode=u.mode||"month";clampCursor();con
   const head=`<div class="cal-top">${controls}<div class="cal-title">${esc(title)}<small>${esc(sub)}</small></div></div>`;
   let view= mode==="year"?yearView(): mode==="month"?monthView(): mode==="week"?weekView():dayView();
   return head+view;}
-function eventsOn(dt){const abs=toAbs(dt);return A().events.filter(ev=>{const s=toAbs(ev.date),e=ev.end?toAbs(ev.end):s;return abs>=Math.min(s,e)&&abs<=Math.max(s,e);}).sort((a,b)=>{const ta=eventTime(a),tb=eventTime(b);const va=ta?ta.h*60+ta.min:-1,vb=tb?tb.h*60+tb.min:-1;return va-vb;});}
-function birthdaysOn(dt){return A().characters.filter(ch=>ch.birthday&&ch.birthday.d!=null&&ch.birthday.m===dt.m&&ch.birthday.d===dt.d);}
-function deathsOn(dt){return A().characters.filter(ch=>ch.death&&ch.death.d!=null&&ch.death.m===dt.m&&ch.death.d===dt.d);}
-function eventsInMonth(y,m){return A().events.filter(ev=>ev.date.y===y&&ev.date.m===m);}
+const calEvents=()=>A().events.filter(e=>e.inCalendar!==false);
+function eventsOn(dt){const abs=toAbs(dt);return calEvents().filter(ev=>{const s=toAbs(ev.date),e=ev.end?toAbs(ev.end):s;return abs>=Math.min(s,e)&&abs<=Math.max(s,e);}).sort((a,b)=>{const ta=eventTime(a),tb=eventTime(b);const va=ta?ta.h*60+ta.min:-1,vb=tb?tb.h*60+tb.min:-1;return va-vb;});}
+function bdayInfo(ch,dt){const b=ch.birthday;let ghost=false,born=false,age=null,note="";
+  if(b.y!=null){const bornAbs=toAbs({y:b.y,m:b.m,d:b.d}),cur=toAbs(dt);
+    if(cur<bornAbs){ghost=true;note="not yet born";}
+    else if(cur===bornAbs){born=true;}
+    else{age=dt.y-b.y;}
+    if(!born&&ch.death&&ch.death.y!=null&&cur>toAbs(ch.death)){ghost=true;}}
+  return{ch,ghost,born,age,note};}
+function birthdaysOn(dt){return A().characters.filter(ch=>ch.birthday&&ch.birthday.d!=null&&ch.birthday.m===dt.m&&ch.birthday.d===dt.d).map(ch=>bdayInfo(ch,dt));}
+function deathsOn(dt){return A().characters.filter(ch=>ch.death&&ch.death.d!=null&&ch.death.y!=null&&ch.death.m===dt.m&&ch.death.d===dt.d&&ch.death.y===dt.y);}
+function bdayLabelShort(bi){const f=bi.ch.name.split(" ")[0];return bi.born?`🎂 ${f} born`:bi.ghost?`🎂 ${f}`:bi.age!=null?`🎂 ${f} ${bi.age}`:`🎂 ${f}`;}
+function eventsInMonth(y,m){return calEvents().filter(ev=>ev.date.y===y&&ev.date.m===m);}
 function evChip(ev,big){const p=pal(ev.color);const t=eventTime(ev);const ts=t?`<span style="opacity:.75">${ev.endTime?fmtTime(t)+"–"+fmtTime(ev.endTime):fmtTime(t)}</span> `:"";
   return `<div class="tchip ${big?"big":""}" data-act="open-event" data-id="${ev.id}" style="background:${p.s};border-left:3px solid ${p.c};color:${p.ink}">${ts}${ev.icon||"✦"} ${esc(ev.title)}</div>`;}
 
 /* YEAR — grid: months (left) x timelines (columns); rows grow to fit */
-function yearView(){const u=A();const y=u.cursor.y;const months=CAL().months;const tls=u.timelines;
+function yearView(){const u=A();const y=u.cursor.y;const months=CAL().months;
+  const tls=u.timelines.filter(t=>(t.startYear==null||y>=t.startYear)&&(t.endYear==null||y<=t.endYear));
+  if(!tls.length)return `<div class="card"><div class="empty"><div class="big">🧵</div><h3>No timelines run through ${esc(yearLabel(y))}</h3><p>Your timelines each cover a span of years. None are active this year — jump to another year, or add one with ➕ Timeline.</p><button class="btn sky" data-act="add-timeline">➕ Add a timeline</button></div></div>`;
   const cols=`52px repeat(${tls.length},minmax(190px,1fr))`;
   let cells=`<div class="yg-corner"></div>`;
-  tls.forEach(tl=>{cells+=`<div class="yg-head"><span class="lh-av" style="background:linear-gradient(140deg,${tl.color},${shade(tl.color,-25)})">🧵</span><span class="hn" data-act="tl-edit" data-id="${tl.id}">${esc(tl.name)}</span>${tls.length>1?`<span class="tlx" data-act="tl-del" data-id="${tl.id}">🗑</span>`:""}</div>`;});
+  tls.forEach(tl=>{cells+=`<div class="yg-head"><span class="lh-av" style="background:linear-gradient(140deg,${tl.color},${shade(tl.color,-25)})">${tl.emoji||"🧵"}</span><span class="hn" data-act="tl-edit" data-id="${tl.id}">${esc(tl.name)}</span><span class="tlx" data-act="tl-edit" data-id="${tl.id}">✎</span></div>`;});
   months.forEach((mo,m)=>{cells+=`<div class="yg-mlabel">${esc(mo.name.slice(0,3))}</div>`;
     tls.forEach(tl=>{const evs=u.events.filter(e=>e.timeline===tl.id&&e.date.y===y&&e.date.m===m).sort((a,b)=>a.date.d-b.date.d);
       const blocks=evs.map(ev=>{const p=pal(ev.color);const t=eventTime(ev);
@@ -667,9 +752,21 @@ function yearView(){const u=A();const y=u.cursor.y;const months=CAL().months;con
   return `<div class="year-scroll"><div class="year-grid" style="grid-template-columns:${cols}">${cells}</div></div>
     <div class="hint" style="margin-top:10px">Click any month cell to add an event to that timeline · click an event to read it · ➕ Timeline adds a new track.</div>`;}
 
+function ribbonHTML(mode){const u=A();let items=[],ticks=[];
+  if(mode==="day"){const dt=u.cursor;
+    eventsOn(dt).forEach(e=>{const t=eventTime(e);if(!t&&!sameD(e.date,dt))return;const frac=t?clamp((t.h+(t.min||0)/60)/24,0,1):0.02;items.push({frac,e});});
+    for(let h=0;h<24;h+=6)ticks.push({frac:h/24,label:hourLabel(h)});
+  }else{const start=weekStart(u.cursor),N=weekLen();
+    for(let i=0;i<N;i++){const dt=addDays(start,i);ticks.push({frac:(i+0.03)/N,label:CAL().weekdays[weekdayOf(dt)].slice(0,3)+" "+dt.d});
+      eventsOn(dt).forEach(e=>{if(!sameD(e.date,dt))return;const t=eventTime(e);items.push({frac:clamp((i+(t?(t.h+(t.min||0)/60)/24:0.5))/N,0,1),e});});}}
+  items.sort((a,b)=>a.frac-b.frac);if(!items.length)return "";
+  const dots=items.map((it,i)=>{const p=pal(it.e.color);const up=i%2===0;const t=eventTime(it.e);
+    return `<div class="rb-item" style="left:${(it.frac*100).toFixed(2)}%"><div class="rb-lbl ${up?"up":"down"}" data-act="open-event" data-id="${it.e.id}">${it.e.icon||"✦"} ${esc(it.e.title)}${t?" · "+fmtTime(t):""}</div><div class="rb-dot" data-act="open-event" data-id="${it.e.id}" style="background:${p.c}"></div></div>`;}).join("");
+  const tk=ticks.map(t=>`<div class="rb-tick" style="left:${(t.frac*100).toFixed(2)}%">${esc(t.label)}</div>`).join("");
+  return `<div class="ribbon"><div class="rb-cap">🔭 bird's-eye</div><div class="rb-line"></div>${tk}${dots}</div>`;}
 function dayCellChips(dt){const evs=eventsOn(dt);const bdays=birthdaysOn(dt);const deaths=deathsOn(dt);
-  const bchip=bdays.map(ch=>`<div class="dayev" style="background:var(--blush-s);color:#7a2350">🎂 ${esc(ch.name.split(" ")[0])}</div>`).join("");
-  const dchip=deaths.map(ch=>`<div class="dayev" style="background:var(--panel-sunk);color:var(--ink-soft)">🕯️ ${esc(ch.name.split(" ")[0])}</div>`).join("");
+  const bchip=bdays.map(bi=>`<div class="dayev ${bi.ghost?"ghost":""}" data-act="open-char" data-id="${bi.ch.id}" style="background:var(--blush-s);color:#7a2350">${esc(bdayLabelShort(bi))}</div>`).join("");
+  const dchip=deaths.map(ch=>`<div class="dayev" data-act="open-char" data-id="${ch.id}" style="background:var(--panel-sunk);color:var(--ink-soft)">🕯️ ${esc(ch.name.split(" ")[0])}</div>`).join("");
   const chips=evs.slice(0,3).map(ev=>{const p=pal(ev.color);return `<div class="dayev" data-act="open-event" data-id="${ev.id}" style="background:${p.s};color:${p.ink}">${ev.icon||"✦"} ${esc(ev.title)}</div>`;}).join("");
   const extra=evs.length>3?`<div class="daymore">+${evs.length-3} more</div>`:"";
   return bchip+dchip+chips+extra;}
@@ -693,13 +790,13 @@ function weekView(){const u=A();const N=weekLen();const start=weekStart(u.cursor
   const gt=`grid-template-columns:56px repeat(${N},minmax(104px,1fr))`;
   let hdr=`<div class="hg-corner"></div>`+days.map(dt=>{const isP=sameD(dt,u.present);return `<div class="hg-dh ${isP?"present":""}" data-act="goday" data-y="${dt.y}" data-m="${dt.m}" data-d="${dt.d}"><span>${esc(CAL().weekdays[weekdayOf(dt)].slice(0,3))}</span><b>${dt.d}</b></div>`;}).join("");
   let ad=`<div class="hg-allday-lbl">all-day</div>`+days.map(dt=>{const evs=eventsOn(dt).filter(e=>!eventTime(e));const bd=birthdaysOn(dt);const de=deathsOn(dt);
-    const chips=bd.map(ch=>`<div class="tchip" style="background:var(--blush-s);color:#7a2350">🎂 ${esc(ch.name.split(" ")[0])}</div>`).join("")+de.map(ch=>`<div class="tchip" style="background:var(--panel-sunk);color:var(--ink-soft)">🕯️ ${esc(ch.name.split(" ")[0])}</div>`).join("")+evs.map(e=>evChip(e)).join("");
+    const chips=bd.map(bi=>`<div class="tchip ${bi.ghost?"ghost":""}" style="background:var(--blush-s);color:#7a2350">${esc(bdayLabelShort(bi))}</div>`).join("")+de.map(ch=>`<div class="tchip" style="background:var(--panel-sunk);color:var(--ink-soft)">🕯️ ${esc(ch.name.split(" ")[0])}</div>`).join("")+evs.map(e=>evChip(e)).join("");
     return `<div class="hg-ad" data-act="day-pop" data-y="${dt.y}" data-m="${dt.m}" data-d="${dt.d}">${chips}</div>`;}).join("");
   let rows="";
   for(let h=0;h<24;h++){rows+=`<div class="hg-hour">${hourLabel(h)}</div>`+days.map(dt=>{const isP=sameD(dt,u.present);
       const evs=eventsOn(dt).filter(e=>{const t=eventTime(e);return t&&t.h===h&&sameD(e.date,dt);});
       return `<div class="hg-cell ${isP?"present-col":""}" data-act="hour-add" data-y="${dt.y}" data-m="${dt.m}" data-d="${dt.d}" data-h="${h}">${evs.map(e=>evChip(e,true)).join("")}</div>`;}).join("");}
-  return `<div class="hg-scroll"><div class="hg" style="${gt}">${hdr}${ad}${rows}</div></div>`;}
+  return ribbonHTML("week")+`<div class="hg-scroll"><div class="hg" style="${gt}">${hdr}${ad}${rows}</div></div>`;}
 
 function miniMonthHTML(y,m,seld){const u=A();const w=weekLen();const mo=CAL().months[m];const offset=weekdayOf({y,m,d:1});
   const heads=CAL().weekdays.map(d=>`<div class="mh">${esc(d[0])}</div>`).join("");
@@ -712,7 +809,7 @@ function miniMonthHTML(y,m,seld){const u=A();const w=weekLen();const mo=CAL().mo
     <div class="daynav"><button class="btn icon sm" data-act="cal-prev">‹</button><button class="btn sm today" data-act="cal-today">📍 Today</button><button class="btn icon sm" data-act="cal-next">›</button></div></div>`;}
 
 function dayEventListHTML(dt){const evs=eventsOn(dt);const bdays=birthdaysOn(dt);const deaths=deathsOn(dt);
-  let list=bdays.map(ch=>{const age=ageAt(ch.birthday,dt);return `<div class="eventrow" data-act="open-char" data-id="${ch.id}" style="border-color:var(--blush)"><div class="eico" style="background:var(--blush-s)">🎂</div><div><h4>${esc(ch.name)}'s birthday</h4><div class="emeta">${age&&age.born?"Turns "+age.y+" today":"Born today"}</div></div></div>`;}).join("");
+  let list=bdays.map(bi=>{const ch=bi.ch;const meta=bi.born?"🎉 Born today!":bi.ghost&&bi.note==="not yet born"?"Not yet born · a ghostly foreshadowing":bi.ghost?(bi.age!=null?"Would have turned "+bi.age+" today":"Remembered"):bi.age!=null?"Turns "+bi.age+" today":"Birthday";return `<div class="eventrow ${bi.ghost?"ghost":""}" data-act="open-char" data-id="${ch.id}" style="border-color:var(--blush)"><div class="eico" style="background:var(--blush-s)">🎂</div><div><h4>${esc(ch.name)}'s birthday</h4><div class="emeta">${meta}</div></div></div>`;}).join("");
   list+=deaths.map(ch=>`<div class="eventrow" data-act="open-char" data-id="${ch.id}" style="border-color:var(--ink-faint)"><div class="eico" style="background:var(--panel-sunk)">🕯️</div><div><h4>${esc(ch.name)} passed away</h4><div class="emeta">In memoriam</div></div></div>`).join("");
   list+=evs.map(ev=>{const p=pal(ev.color);const snip=stripHtml(ev.body);const t=eventTime(ev);
     const chNames=(ev.chars||[]).map(id=>A().characters.find(c=>c.id===id)).filter(Boolean).map(c=>c.name);
@@ -734,10 +831,11 @@ function dayView(){const u=A();const dt=u.cursor;const HR=48;
     if(endH<=startH)endH=startH+44/HR;
     const top=startH*HR, height=Math.max(28,(endH-startH)*HR-4);
     const range=ev.endTime?`${fmtTime(t)}–${fmtTime(ev.endTime)}`:fmtTime(t);
-    return `<div class="tl-block" data-act="open-event" data-id="${ev.id}" style="top:${top}px;height:${height}px;background:${p.s};border-left-color:${p.c};color:${p.ink}"><b>${range}</b> ${ev.icon||""} ${esc(ev.title)}</div>`;}).join("");
+    const snip=stripHtml(ev.body);
+    return `<div class="tl-block" data-act="open-event" data-id="${ev.id}" style="top:${top}px;height:${height}px;background:${p.s};border-left-color:${p.c};color:${p.ink}"><b>${range}</b> ${ev.icon||""} ${esc(ev.title)}${snip&&height>66?`<div class="tl-body">${esc(snip)}</div>`:""}</div>`;}).join("");
   const track=`<div class="day-track" data-date='${JSON.stringify(dt)}' style="height:${24*HR}px">${blocks}</div>`;
   const adStrip=`<div class="allday-strip" data-act="day-pop" data-d="${dt.d}">${allday.map(e=>evChip(e)).join("")||'<span class="hint">No all-day events — click to add one</span>'}</div>`;
-  return `<div class="day-layout">
+  return ribbonHTML("day")+`<div class="day-layout">
     <div>${miniMonthHTML(dt.y,dt.m,dt.d)}<div class="day-eventlist"><div class="del-h">📋 Everything on ${dt.d} ${esc(CAL().months[dt.m].name)}</div>${dayEventListHTML(dt)}</div></div>
     <div class="card pad" style="padding:16px">
       <div class="dtl-h">${esc(CAL().weekdays[weekdayOf(dt)])}, ${dt.d} ${esc(CAL().months[dt.m].name)}</div>
@@ -747,11 +845,29 @@ function dayView(){const u=A();const dt=u.cursor;const HR=48;
   </div>`;}
 
 /* ---- CHARACTERS ---- */
+const SORT_LABELS=[["eldest","Eldest first"],["youngest","Youngest first"],["created","Recently added"],["created-old","Oldest added"],["az","A → Z"],["colour","By colour"],["events-most","Most events"],["events-least","Fewest events"]];
+function eventCount(ch){return A().events.filter(e=>(e.chars||[]).includes(ch.id)).length;}
+function birthAbs(ch){return ch.birthday&&ch.birthday.d!=null?toAbs(ch.birthday):null;}
+function sortChars(list){const u=A();const s=u.charSort;const a=[...list];
+  const co=u.customOrders.find(o=>o.id===s);
+  if(co){a.sort((x,y)=>{let ix=co.order.indexOf(x.id),iy=co.order.indexOf(y.id);return (ix<0?9999:ix)-(iy<0?9999:iy);});return a;}
+  const byBirth=(dir)=>a.sort((x,y)=>{const bx=birthAbs(x),by=birthAbs(y);if(bx==null&&by==null)return 0;if(bx==null)return 1;if(by==null)return -1;return dir*(bx-by);});
+  switch(s){case "youngest":byBirth(-1);break;case "created":a.reverse();break;case "created-old":break;
+    case "az":a.sort((x,y)=>(x.name||"").localeCompare(y.name||""));break;
+    case "colour":a.sort((x,y)=>PALETTE.findIndex(p=>p.c===x.color)-PALETTE.findIndex(p=>p.c===y.color));break;
+    case "events-most":a.sort((x,y)=>eventCount(y)-eventCount(x));break;
+    case "events-least":a.sort((x,y)=>eventCount(x)-eventCount(y));break;
+    default:byBirth(1);}
+  return a;}
+let reorder={active:false,editingId:null,order:[]};
 function charactersHTML(){const u=A();
-  const head=`<div class="cal-top"><div class="cal-controls"><div class="spacer"></div><button class="btn sm ghost" data-act="edit-fields">⚙️ Questions</button><button class="btn sm lav" data-act="new-character">➕ Character</button></div>
+  if(reorder.active)return reorderUI();
+  const sortSel=`<select id="charSortSel" style="width:auto"><optgroup label="Sort by">${SORT_LABELS.map(([k,l])=>`<option value="${k}" ${u.charSort===k?"selected":""}>${l}</option>`).join("")}</optgroup>${u.customOrders.length?`<optgroup label="My custom orders">${u.customOrders.map(o=>`<option value="${o.id}" ${u.charSort===o.id?"selected":""}>★ ${esc(o.name)}</option>`).join("")}</optgroup>`:""}<optgroup label="⋯"><option value="__add">＋ Add custom order…</option></optgroup></select>`;
+  const editOrderBtn=u.customOrders.find(o=>o.id===u.charSort)?`<button class="btn sm ghost" data-act="edit-order">✎ Edit this order</button>`:"";
+  const head=`<div class="cal-top"><div class="cal-controls"><span class="hint" style="font-weight:700">Sort:</span>${sortSel}${editOrderBtn}<div class="spacer"></div><button class="btn sm ghost" data-act="edit-fields">⚙️ Questions</button><button class="btn sm lav" data-act="new-character">➕ Character</button></div>
     <div class="cal-title">Characters<small>Ages on the present day: ${esc(dt2str(u.present))}</small></div></div>`;
   if(!u.characters.length)return head+`<div class="card"><div class="empty"><div class="big">🧝‍♀️</div><h3>No characters yet</h3><p>Add the heroes, villains, and everyone in between. Give them birthdays and watch them age across your timeline.</p><button class="btn lav" data-act="new-character">➕ Add your first character</button></div></div>`;
-  const cards=u.characters.map(ch=>{const refD=(ch.death&&ch.death.d!=null&&toAbs(u.present)>toAbs(ch.death))?ch.death:u.present;
+  const cards=sortChars(u.characters).map(ch=>{const refD=(ch.death&&ch.death.d!=null&&toAbs(u.present)>toAbs(ch.death))?ch.death:u.present;
     const age=ch.birthday&&ch.birthday.d!=null?ageAt(ch.birthday,refD):null;const dead=ch.death&&ch.death.d!=null&&toAbs(u.present)>=toAbs(ch.death);
     let ageHtml="";if(age)ageHtml=age.born?`<div class="agechip"><b>${age.y}</b><span>${esc(yearWord(age.y))}${dead?" †":""}</span></div>`:`<div class="agechip"><b>—</b><span>unborn</span></div>`;
     const snipSrc=ch.values.personality||ch.values.appearance||ch.values.powers||"";
@@ -763,6 +879,20 @@ function charactersHTML(){const u=A();
   return head+`<div class="char-grid">${cards}</div>`;}
 function avatarInner(ch){if(ch.avatar)return `<img src="${ch.avatar}" />`;return ch.emoji||initials(ch.name);}
 function dt2str(dt){return `${dt.d} ${CAL().months[dt.m].name}, ${yearLabel(dt.y)}`;}
+function reorderUI(){const u=A();
+  const items=reorder.order.map(id=>u.characters.find(c=>c.id===id)).filter(Boolean).map(ch=>`<div class="ro-item" draggable="true" data-id="${ch.id}"><span class="ro-grip">⋮⋮</span><span class="ro-dot" style="background:${ch.color}"></span><span class="ron">${esc(ch.name||"Unnamed")}</span></div>`).join("");
+  return `<div class="cal-top"><div class="cal-controls"><button class="btn sm ghost" data-act="reorder-cancel">✕ Cancel</button><div class="spacer"></div><button class="btn sm mint" data-act="reorder-complete">✓ Complete</button></div>
+    <div class="cal-title">${reorder.editingId?"Edit custom order":"New custom order"}<small>Drag characters into the order you want, then press Complete</small></div></div>
+    <div class="card pad reorder-list">${items}</div>`;}
+function startReorder(id){const u=A();const co=id?u.customOrders.find(o=>o.id===id):null;
+  let order=co?co.order.filter(x=>u.characters.some(c=>c.id===x)):sortChars(u.characters).map(c=>c.id);
+  u.characters.forEach(c=>{if(!order.includes(c.id))order.push(c.id);});
+  reorder={active:true,editingId:id,order};render();}
+function completeReorder(){const u=A();const order=$$(".reorder-list .ro-item").map(r=>r.dataset.id);
+  if(reorder.editingId){const co=u.customOrders.find(o=>o.id===reorder.editingId);co.order=order;u.charSort=co.id;}
+  else{const name=prompt("Name this custom order:","My order");if(name==null){reorder.active=false;render();return;}
+    const co={id:uid(),name:name.trim()||"Custom order",order};u.customOrders.push(co);u.charSort=co.id;}
+  reorder={active:false,editingId:null,order:[]};save();render();toast("Custom order saved ★");}
 
 function charDocHTML(ch){if(!ch)return charactersHTML();const u=A();
   const refD=(ch.death&&ch.death.d!=null&&toAbs(u.present)>toAbs(ch.death))?ch.death:u.present;
@@ -772,8 +902,13 @@ function charDocHTML(ch){if(!ch)return charactersHTML();const u=A();
   if(dead)vitals.push(`<div class="vital"><div class="vl">Died</div><div class="vv">${ch.death.d} ${esc(CAL().months[ch.death.m].name)}${ch.death.y!=null?", "+esc(yearLabel(ch.death.y)):""}</div></div>`);
   if(age&&age.born)vitals.push(`<div class="vital"><div class="vl">${dead?"Age at death":"Age now"}</div><div class="vv">${age.y} ${esc(yearWord(age.y))}</div></div>`);
   else if(age&&!age.born)vitals.push(`<div class="vital"><div class="vl">Status</div><div class="vv">Not yet born</div></div>`);
-  const shared=u.fields.map(f=>qaRow(ch,f,false,-1)).join("");
-  const extra=ch.extraFields.map((f,i)=>qaRow(ch,f,true,i)).join("");
+  const qList=orderedQuestions(ch);
+  const qsHtml=qList.map(q=>qaRow(ch,q)).join("");
+  // life events (item 2)
+  const lifeEvents=A().events.filter(e=>(e.chars||[]).includes(ch.id)).sort((a,b)=>toAbs(a.date)-toAbs(b.date));
+  const lifeHtml=lifeEvents.length?lifeEvents.map(e=>{const p=pal(e.color);const ag=ageAt(ch.birthday,e.date);
+    const agStr=!ch.birthday||ch.birthday.d==null?"":ag?(ag.born?`aged ${ag.y}`:`before they were born`):"";
+    return `<div class="eventrow" data-act="open-event" data-id="${e.id}" style="border-color:${p.c}66"><div class="eico" style="background:${p.s}">${e.icon||"✦"}</div><div style="flex:1;min-width:0"><h4>${esc(e.title)}</h4><div class="emeta">${esc(dtShort(e.date))}${agStr?" · "+agStr:""}${eventTime(e)?" · "+fmtTime(eventTime(e)):""}</div></div></div>`;}).join(""):`<div class="hint">Not tagged in any events yet. Add ${esc((ch.name||"them").split(" ")[0])} to an event's “characters involved”.</div>`;
   const gcells=ch.gallery.map(g=>`<div class="gcell" data-act="open-image" data-gid="${g.id}"><img src="${g.src}" />${g.caption?`<div class="cap">${esc(g.caption)}</div>`:""}</div>`).join("");
   const folders=ch.noteFolders;let active=folders.find(f=>f.id===ch.activeFolder)||folders[0];if(active&&ch.activeFolder!==active.id)ch.activeFolder=active.id;
   const ftabs=folders.map(f=>`<div class="ftab ${active&&f.id===active.id?"on":""}" data-act="folder" data-fid="${f.id}">📁 ${esc(f.name)} <span class="fx">${f.notes.length}</span>${folders.length>1?` <span data-act="del-folder" data-fid="${f.id}" class="qdel">✕</span>`:""}</div>`).join("")+`<div class="ftab add" data-act="add-folder">➕ Folder</div>`;
@@ -790,20 +925,30 @@ function charDocHTML(ch){if(!ch)return charactersHTML();const u=A();
           <div class="doc-vitals">${vitals.join("")||'<div class="vital"><div class="vl">Tip</div><div class="vv">Add a birthday in “Edit details”</div></div>'}</div>
         </div></div></div>
     <div class="doc-sec"><div class="sec-h">📋 Profile <div class="spacer"></div><button class="btn sm ghost" data-act="edit-fields">⚙️ Shared questions</button></div>
-      ${shared}<div class="personal-qs">${extra}</div>
-      <div style="margin-top:16px"><button class="btn sm ghost" data-act="add-question">➕ Add a question just for ${esc((ch.name||"this character").split(" ")[0])}</button></div></div>
+      <div class="profile-qs">${qsHtml}</div>
+      <div style="margin-top:16px"><button class="btn sm ghost" data-act="add-question">➕ Add a question just for ${esc((ch.name||"this character").split(" ")[0])}</button></div>
+      <div class="hint" style="margin-top:8px">Drag ⋮⋮ to reorder these for ${esc((ch.name||"this character").split(" ")[0])} only · 🗑 on a shared question just hides it here.</div></div>
+    <div class="doc-sec"><div class="sec-h">📅 Life &amp; events <span class="hint" style="font-weight:600">— everything they're part of, and their age at the time</span></div>
+      ${lifeHtml}</div>
     <div class="doc-sec"><div class="sec-h">🖼 Gallery <span class="hint" style="font-weight:600">— art, moodboards, references</span></div>
       <div class="gallery">${gcells}<div class="gadd" data-act="add-image"><div class="gp">＋</div>Add image</div></div></div>
     <div class="doc-sec"><div class="sec-h">📓 Notebook <span class="hint" style="font-weight:600">— info-dump, stories, anything</span></div>
       <div class="folder-tabs">${ftabs}</div>
       <div class="notes-grid">${notes}<div class="note-add" data-act="add-note"><div class="np">✍️</div>Add note</div></div></div>
   </div>`;}
-function qaRow(ch,f,isExtra,pqi){const v=isExtra?(f.value||""):((ch.values||{})[f.id]||"");
-  return `<div class="qa ${isExtra?"extra":""}" ${isExtra?`data-pqi="${pqi}"`:""}>
-    ${isExtra?`<span class="grip2 pq-grip" draggable="true">⋮⋮</span>`:""}
-    <div class="ql">${esc(f.label)}</div>
-    <div class="qv" contenteditable="true" data-edit="${isExtra?"extra":"field"}" data-cid="${ch.id}" data-fid="${f.id}" data-ph="Click to write…" spellcheck="false">${esc(v)}</div>
-    ${isExtra?`<button class="btn icon sm ghost qdel" data-act="del-question" data-cid="${ch.id}" data-fid="${f.id}">🗑</button>`:""}</div>`;}
+function orderedQuestions(ch){const u=A();
+  const shared=u.fields.filter(f=>!(ch.hiddenFields||[]).includes(f.id)).map(f=>({id:f.id,label:f.label,kind:"shared"}));
+  const personal=(ch.extraFields||[]).map(f=>({id:f.id,label:f.label,kind:"personal"}));
+  let qs=[...shared,...personal];const order=ch.fieldOrder||[];
+  qs.sort((a,b)=>{let ia=order.indexOf(a.id),ib=order.indexOf(b.id);return (ia<0?9999:ia)-(ib<0?9999:ib);});
+  return qs;}
+function qaRow(ch,q){const v=q.kind==="personal"?((ch.extraFields.find(f=>f.id===q.id)||{}).value||""):((ch.values||{})[q.id]||"");
+  return `<div class="qa" data-qid="${q.id}" data-kind="${q.kind}">
+    <span class="grip2 pq-grip" draggable="true">⋮⋮</span>
+    <div class="ql">${esc(q.label)}${q.kind==="personal"?' <span style="color:var(--accent);font-size:9px">◆</span>':""}</div>
+    <div class="qv" contenteditable="true" data-edit="${q.kind==="personal"?"extra":"field"}" data-cid="${ch.id}" data-fid="${q.id}" data-ph="Click to write…" spellcheck="false">${esc(v)}</div>
+    <button class="btn icon sm ghost qdel" data-act="del-q" data-cid="${ch.id}" data-qid="${q.id}" data-kind="${q.kind}" title="${q.kind==="personal"?"Delete this question":"Hide for this character"}">🗑</button></div>`;}
+function dtShort(d){return `${d.d} ${CAL().months[d.m].name}${d.y!=null?", "+yearLabel(d.y):""}`;}
 
 function worldHTML(){const u=A();const c=CAL();
   return `<div class="cal-top"><div class="cal-title">World settings<small>${esc(u.name)}</small></div></div>
@@ -819,6 +964,36 @@ function worldHTML(){const u=A();const c=CAL();
       <div class="psnip"><b>${esc(u.name)}</b>${u.tag?"<br>"+esc(u.tag):""}</div></div>
   </div>`;}
 
+function timelineTabHTML(){const u=A();
+  const board=u.events.filter(e=>e.onTimeline).sort((a,b)=>toAbs(a.date)-toAbs(b.date));
+  const sel=(u.tlSel&&u.events.find(e=>e.id===u.tlSel&&e.onTimeline))?u.tlSel:null;
+  const allEvs=[...u.events].sort((a,b)=>toAbs(a.date)-toAbs(b.date));
+  const leftList=allEvs.length?allEvs.map(e=>{const p=pal(e.color);const on=e.onTimeline;
+    return `<div class="tb-pick ${on?"on":""}"><div class="tb-pi" style="background:${p.s}">${e.icon||"✦"}</div><div style="flex:1;min-width:0"><div class="tb-pt">${esc(e.title)}</div><div class="tb-pd">${esc(dtShort(e.date))}${e.inCalendar===false?" · timeline-only":""}</div></div><button class="btn icon sm ghost" data-act="tb-toggle" data-id="${e.id}" title="${on?"Remove from timeline":"Add to timeline"}">${on?"✓":"＋"}</button></div>`;}).join(""):`<div class="hint">No events anywhere yet.</div>`;
+  const center=board.length?tbCenterHTML(board,sel):`<div class="empty" style="padding:60px 20px"><div class="big">📜</div><h3>Your timeline is empty</h3><p>Tick events from the left to thread them here, or make a new timeline-only event.</p></div>`;
+  const selEv=sel?u.events.find(e=>e.id===sel):null;let right;
+  if(!selEv){right=`<div class="hint" style="padding:6px">Click an event on the timeline to see how old everyone was. Double-click to open it.</div>`;}
+  else{const involved=selEv.chars||[];const ordered=[...u.characters].sort((a,b)=>(involved.includes(a.id)?0:1)-(involved.includes(b.id)?0:1));
+    right=`<div class="tb-selhead">${selEv.icon||"✦"} ${esc(selEv.title)}<span>${esc(dtShort(selEv.date))}</span></div>`+(ordered.length?ordered.map(ch=>{const inv=involved.includes(ch.id);const ag=(ch.birthday&&ch.birthday.d!=null)?ageAt(ch.birthday,selEv.date):null;
+      const agStr=!ag?"—":ag.born?ag.y+" "+yearWord(ag.y):"not born yet";
+      return `<div class="tb-crow ${inv?"inv":""}" data-act="open-char" data-id="${ch.id}"><span class="ro-dot" style="background:${ch.color};width:12px;height:12px"></span><span style="flex:1;font-weight:700;font-size:14px">${esc(ch.name||"Unnamed")}${inv?' <span style="color:var(--accent);font-size:10px;font-weight:800">● involved</span>':""}</span><span class="tb-age">${agStr}</span></div>`;}).join(""):`<div class="hint">No characters yet.</div>`);
+  }
+  return `<div class="cal-top"><div class="cal-title">📜 Timeline<small>Curate a vertical thread of moments — separate from the calendar</small></div></div>
+    <div class="tt-layout">
+      <div class="tt-side"><div class="tt-sh">✦ All events</div><button class="btn sm sky" data-act="tb-new" style="width:100%;justify-content:center;margin-bottom:10px">➕ New timeline event</button><div class="tt-list">${leftList}</div></div>
+      <div class="tt-center card">${center}</div>
+      <div class="tt-side"><div class="tt-sh">🧝 Who &amp; how old</div>${right}</div>
+    </div>`;}
+function tbCenterHTML(board,sel){const absList=board.map(e=>toAbs(e.date));let minA=Math.min(...absList),maxA=Math.max(...absList);
+  if(minA===maxA){minA-=15;maxA+=15;}const pad=Math.round((maxA-minA)*0.06)+2;minA-=pad;maxA+=pad;
+  const H=Math.max(500,board.length*80);const yTop=a=>((a-minA)/(maxA-minA))*H;
+  const d0=fromAbs(minA),d1=fromAbs(maxA);const nM=CAL().months.length;let markers="";
+  for(let y=d0.y;y<=d1.y;y++){const ya=toAbs({y,m:0,d:1});if(ya>=minA&&ya<=maxA)markers+=`<div class="tb-mk tb-yr" style="top:${yTop(ya)}px">${esc(yearLabel(y))}</div>`;
+    for(let m=0;m<nM;m++){if(m===0)continue;const ma=toAbs({y,m,d:1});if(ma>minA&&ma<=maxA)markers+=`<div class="tb-mk tb-mo" style="top:${yTop(ma)}px">${esc(CAL().months[m].name.slice(0,3))}</div>`;}}
+  const dots=board.map(e=>{const p=pal(e.color);return `<span class="tb-dot" style="top:${yTop(toAbs(e.date))}px;background:${p.c}"></span>`;}).join("");
+  let lastTop=-999;const cards=board.map(e=>{const p=pal(e.color);let top=yTop(toAbs(e.date));if(top<lastTop+72)top=lastTop+72;lastTop=top;const t=eventTime(e);
+    return `<div class="tb-ev ${sel===e.id?"sel":""}" data-tbev="${e.id}" style="top:${top}px;border-left-color:${p.c};${sel===e.id?"background:"+p.s:""}"><div class="tb-et">${e.icon||"✦"} ${esc(e.title)}</div><div class="tb-ed">${esc(dtShort(e.date))}${t?" · "+fmtTime(t):""}</div></div>`;}).join("");
+  return `<div class="tt-scroll"><div class="tb-canvas" style="height:${Math.max(H,lastTop+90)}px"><div class="tb-axis"></div>${markers}${dots}${cards}</div></div>`;}
 function initials(n){const p=(n||"?").trim().split(/\s+/);return (p.length===1?p[0].slice(0,2):p[0][0]+p[p.length-1][0]).toUpperCase()||"?";}
 function shade(hex,pct){try{const n=parseInt(hex.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;const f=pct/100;
   r=Math.round(r+(f<0?r:255-r)*f);g=Math.round(g+(f<0?g:255-g)*f);b=Math.round(b+(f<0?b:255-b)*f);
@@ -838,6 +1013,7 @@ function pickImage(cb,maxDim=1200){const inp=$("#imgInput");inp.onchange=()=>{co
 
 /* ============ DELEGATION ============ */
 document.addEventListener("click",e=>{
+  if(e.target.classList.contains("overlay")){closeOv(e.target.id);return;}
   const cl=e.target.closest("[data-close]");if(cl){closeOv(cl.dataset.close);return;}
   const el=e.target.closest("[data-act]");if(!el)return;const act=el.dataset.act,id=el.dataset.id,D=el.dataset;
   switch(act){
@@ -863,16 +1039,20 @@ document.addEventListener("click",e=>{
     case "open-event":openEventView(id);break;
     case "add-timeline":addTimeline();break;
     case "tl-edit":editTimeline(id);break;
-    case "tl-del":delTimeline(id);break;
     case "tl-add":openEventEdit(null,{date:{y:A().cursor.y,m:+D.m,d:1},timeline:D.tl});break;
+    case "tb-toggle":{const ev=A().events.find(x=>x.id===id);ev.onTimeline=!ev.onTimeline;if(ev.onTimeline&&!A().tlSel)A().tlSel=ev.id;save();render();break;}
+    case "tb-new":openEventEdit(null,{onTimeline:true,inCalendar:false,date:{...A().cursor}});break;
     case "new-character":{const ch=newCharacter("");A().characters.push(ch);A().charView=ch.id;A().tab="characters";save();render();focusName();break;}
     case "open-char":{closeAllOv();A().charView=id;A().tab="characters";save();render();window.scrollTo(0,0);break;}
     case "back-chars":A().charView=null;save();render();break;
+    case "edit-order":startReorder(A().charSort);break;
+    case "reorder-cancel":reorder={active:false,editingId:null,order:[]};render();break;
+    case "reorder-complete":completeReorder();break;
     case "edit-meta":openChar(A().charView);break;
     case "edit-fields":openFields();break;
     case "open-cal":openCal();break;
     case "add-question":addCharQuestion();break;
-    case "del-question":delCharQuestion(D.cid,D.fid);break;
+    case "del-q":delQ(D.cid,D.qid,D.kind);break;
     case "add-image":addGalleryImage();break;
     case "open-image":openLightbox(D.gid);break;
     case "folder":{curChar().activeFolder=D.fid;save();render();break;}
@@ -903,14 +1083,26 @@ function calNav(dir){const u=A();const mode=u.mode;
   else if(mode==="week")u.cursor=addDays(u.cursor,dir*weekLen());
   else u.cursor=addDays(u.cursor,dir);
   clampCursor();save();render();}
-document.addEventListener("change",e=>{if(e.target.id==="yearJump"){const y=parseInt(e.target.value,10);if(!isNaN(y)){A().cursor.y=y;clampCursor();save();render();}}});
+document.addEventListener("change",e=>{if(e.target.id==="yearJump"){const y=parseInt(e.target.value,10);if(!isNaN(y)){A().cursor.y=y;clampCursor();save();render();}}
+  else if(e.target.id==="charSortSel"){const v=e.target.value;if(v==="__add"){startReorder(null);}else{A().charSort=v;save();render();}}});
 
 /* personal-question drag reorder */
 let pqDrag=null;
-document.addEventListener("dragstart",e=>{const g=e.target.closest(".pq-grip");if(!g)return;const row=g.closest("[data-pqi]");pqDrag=+row.dataset.pqi;row.classList.add("drag");e.dataTransfer.effectAllowed="move";});
-document.addEventListener("dragend",()=>{if(pqDrag!=null)$$(".personal-qs .qa").forEach(r=>r.classList.remove("drag","over"));});
-document.addEventListener("dragover",e=>{if(pqDrag==null)return;const row=e.target.closest(".personal-qs [data-pqi]");if(!row)return;e.preventDefault();$$(".personal-qs .qa").forEach(r=>r.classList.remove("over"));row.classList.add("over");});
-document.addEventListener("drop",e=>{if(pqDrag==null)return;const row=e.target.closest(".personal-qs [data-pqi]");if(!row){pqDrag=null;return;}e.preventDefault();const to=+row.dataset.pqi;const ch=curChar();if(to!==pqDrag){const[m]=ch.extraFields.splice(pqDrag,1);ch.extraFields.splice(to,0,m);}pqDrag=null;save();render();});
+document.addEventListener("dragstart",e=>{const g=e.target.closest(".profile-qs .pq-grip");if(!g)return;const row=g.closest(".qa");pqDrag=row.dataset.qid;row.classList.add("drag");e.dataTransfer.effectAllowed="move";});
+document.addEventListener("dragend",()=>{pqDrag=null;$$(".profile-qs .qa").forEach(r=>r.classList.remove("drag","over"));});
+document.addEventListener("dragover",e=>{if(pqDrag==null)return;const row=e.target.closest(".profile-qs .qa");if(!row)return;e.preventDefault();$$(".profile-qs .qa").forEach(r=>r.classList.remove("over"));row.classList.add("over");});
+document.addEventListener("drop",e=>{if(pqDrag==null)return;const row=e.target.closest(".profile-qs .qa");if(!row){pqDrag=null;return;}e.preventDefault();
+  const tgt=row.dataset.qid;if(tgt===pqDrag){pqDrag=null;return;}const ch=curChar();
+  const cur=orderedQuestions(ch).map(q=>q.id);const from=cur.indexOf(pqDrag),to=cur.indexOf(tgt);
+  const[m]=cur.splice(from,1);cur.splice(to,0,m);ch.fieldOrder=cur;pqDrag=null;save();render();});
+let roDrag=null;
+document.addEventListener("dragstart",e=>{const it=e.target.closest(".reorder-list .ro-item");if(!it)return;roDrag=it.dataset.id;it.classList.add("drag");e.dataTransfer.effectAllowed="move";});
+document.addEventListener("dragover",e=>{if(!roDrag)return;const it=e.target.closest(".reorder-list .ro-item");if(!it)return;e.preventDefault();$$(".reorder-list .ro-item").forEach(r=>r.classList.remove("over"));it.classList.add("over");});
+document.addEventListener("drop",e=>{if(!roDrag)return;const it=e.target.closest(".reorder-list .ro-item");if(!it){roDrag=null;return;}e.preventDefault();const tgt=it.dataset.id;if(tgt!==roDrag){const from=reorder.order.indexOf(roDrag),to=reorder.order.indexOf(tgt);const[m]=reorder.order.splice(from,1);reorder.order.splice(to,0,m);}roDrag=null;render();});
+document.addEventListener("dragend",()=>{roDrag=null;$$(".reorder-list .ro-item").forEach(r=>r.classList.remove("drag","over"));});
+let tbClickTimer=null;
+document.addEventListener("click",e=>{const c=e.target.closest("[data-tbev]");if(!c)return;clearTimeout(tbClickTimer);const id=c.dataset.tbev;tbClickTimer=setTimeout(()=>{A().tlSel=id;save();render();},210);});
+document.addEventListener("dblclick",e=>{const c=e.target.closest("[data-tbev]");if(!c)return;clearTimeout(tbClickTimer);openEventView(c.dataset.tbev);});
 
 /* day-view drag to block hours */
 document.addEventListener("mousedown",e=>{
@@ -934,7 +1126,7 @@ const RTE_BTNS=`<button type="button" data-cmd="bold" style="font-weight:800">B<
 <button type="button" data-cmd="italic" style="font-style:italic">I</button>
 <button type="button" data-cmd="underline" style="text-decoration:underline">U</button>
 <button type="button" data-block="H3">H</button><button type="button" data-cmd="insertUnorderedList">•</button>
-<div class="sep"></div>${["#fff1c6","#ffe0ec","#d6ecff","#cef3e7","#eeddff"].map(c=>`<button type="button" class="hl" data-hl="${c}" style="background:${c}"></button>`).join("")}`;
+<div class="sep"></div>${["#fff1c6","#ffe0ec","#d6ecff","#cef3e7","#eeddff"].map(c=>`<button type="button" class="hl" data-hl="${c}" style="background:${c}"></button>`).join("")}<button type="button" class="hl hl-none" data-hl="transparent" title="Remove highlight">⌫</button>`;
 
 /* ============ FILE ============ */
 async function saveToFile(){
@@ -953,14 +1145,30 @@ function exportDownload(){const blob=new Blob([JSON.stringify(state,null,2)],{ty
 $("#fileInput").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.universes){state=Object.assign({theme:"light"},d);state.activeId=null;migrate();save();render();toast("Loaded ✨");}else toast("Not a Chronicle file");}catch(err){toast("Couldn't read that file");}};r.readAsText(f);e.target.value="";});
 
 /* ============ TIMELINES ============ */
-function addTimeline(){const name=prompt("Name this timeline (e.g. a character's arc, a war, a subplot):","");if(name==null)return;
-  A().timelines.push({id:uid(),name:name.trim()||"New timeline",color:randCol()});save();render();toast("Timeline added 🧵");}
-function editTimeline(id){const tl=tlOf(id);const name=prompt("Rename timeline:",tl.name);if(name==null)return;tl.name=name.trim()||tl.name;save();render();}
-function delTimeline(id){const u=A();if(u.timelines.length<=1){toast("Keep at least one timeline");return;}
-  const n=u.events.filter(e=>e.timeline===id).length;
-  if(confirm(`Delete this timeline?${n?` Its ${n} event(s) will move to “${u.timelines.find(t=>t.id!==id).name}”.`:""}`)){
-    const fallback=u.timelines.find(t=>t.id!==id).id;u.events.forEach(e=>{if(e.timeline===id)e.timeline=fallback;});
-    u.timelines=u.timelines.filter(t=>t.id!==id);save();render();}}
+let tlEditId=null,tlColor=PALETTE[1].c;
+function addTimeline(){openTimeline(null);}
+function editTimeline(id){openTimeline(id);}
+function openTimeline(id){tlEditId=id||null;const tl=id?tlOf(id):null;
+  $("#tlTitle").innerHTML=tl?"🧵 Edit timeline":"🧵 New timeline";
+  $("#tlName").value=tl?tl.name:"";$("#tlEmoji").value=tl?(tl.emoji||"🧵"):"🧵";
+  tlColor=tl?tl.color:randCol();
+  $("#tlSwatch").innerHTML=PALETTE.map(p=>`<div class="swatch ${p.c===tlColor?"sel":""}" data-col="${p.c}" style="background:${p.c}"></div>`).join("");
+  $("#tlStartLbl").textContent="Starts in "+CAL().yearName.toLowerCase();
+  $("#tlEndLbl").textContent="Ends in "+CAL().yearName.toLowerCase()+" (optional)";
+  $("#tlStart").value=tl&&tl.startYear!=null?tl.startYear:(tl?"":A().cursor.y);
+  $("#tlEnd").value=tl&&tl.endYear!=null?tl.endYear:"";
+  $("#tlDelete").style.display=tl?"inline-flex":"none";openOv("ovTl");setTimeout(()=>$("#tlName").focus(),60);}
+$("#tlSwatch").addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(!b)return;tlColor=b.dataset.col;$$("#tlSwatch .swatch").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");});
+$("#tlSave").onclick=()=>{const name=$("#tlName").value.trim();if(!name){toast("Name the timeline");return;}
+  const sv=$("#tlStart").value,ev=$("#tlEnd").value;
+  const data={name,emoji:$("#tlEmoji").value.trim()||"🧵",color:tlColor,startYear:sv===""?null:+sv,endYear:ev===""?null:+ev};
+  if(tlEditId)Object.assign(tlOf(tlEditId),data);else A().timelines.push(Object.assign({id:uid()},data));
+  save();closeOv("ovTl");render();toast(tlEditId?"Timeline updated":"Timeline added 🧵");};
+$("#tlDelete").onclick=()=>{const u=A();if(u.timelines.length<=1){toast("Keep at least one timeline");return;}
+  const n=u.events.filter(e=>e.timeline===tlEditId).length;
+  if(confirm(`Delete this timeline for good?${n?` Its ${n} event(s) will move to “${u.timelines.find(t=>t.id!==tlEditId).name}”.`:""}`)){
+    const fb=u.timelines.find(t=>t.id!==tlEditId).id;u.events.forEach(e=>{if(e.timeline===tlEditId)e.timeline=fb;});
+    u.timelines=u.timelines.filter(t=>t.id!==tlEditId);save();closeOv("ovTl");render();}};
 
 /* ============ UNIVERSE MODAL ============ */
 let uniEditId=null,uniEmoji="🌍",uniColor=PALETTE[1].c,uniImage=null;
@@ -991,6 +1199,8 @@ function openEventEdit(id,opts){opts=opts||{};$("#ovEvent .rte-tools").innerHTML
   $("#eSwatch").innerHTML=PALETTE.map(p=>`<div class="swatch ${p.c===evColor?"sel":""}" data-col="${p.c}" style="background:${p.c}"></div>`).join("");
   $("#eTimeline").innerHTML=u.timelines.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("");
   $("#eTimeline").value=ev?ev.timeline:(opts.timeline||u.timelines[0].id);
+  $("#eInCal").classList.toggle("on",ev?ev.inCalendar!==false:opts.inCalendar!==false);
+  $("#eOnTl").classList.toggle("on",ev?!!ev.onTimeline:!!opts.onTimeline);
   const date=ev?ev.date:(opts.date||{...u.cursor});$("#eDay").value=date.d;fillMonthSelect($("#eMonth"),date.m);$("#eYear").value=date.y;
   $("#eMonth").previousElementSibling;
   const tm=ev?eventTime(ev):(opts.time||null);fillHourSelect($("#eHour"),tm?tm.h:"");
@@ -1002,6 +1212,8 @@ function openEventEdit(id,opts){opts=opts||{};$("#ovEvent .rte-tools").innerHTML
   closeOv("ovEventView");openOv("ovEvent");setTimeout(()=>$("#eName").focus(),60);}
 $("#eSwatch").addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(!b)return;evColor=b.dataset.col;$$("#eSwatch .swatch").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");});
 $("#eChars").addEventListener("click",e=>{const b=e.target.closest("[data-cid]");if(!b)return;const cid=b.dataset.cid;if(evChars.includes(cid)){evChars=evChars.filter(x=>x!==cid);b.classList.remove("on");}else{evChars.push(cid);b.classList.add("on");}});
+$("#eInCal").addEventListener("click",()=>$("#eInCal").classList.toggle("on"));
+$("#eOnTl").addEventListener("click",()=>$("#eOnTl").classList.toggle("on"));
 $("#evSave").onclick=()=>{const title=$("#eName").value.trim();if(!title){toast("Give the event a title");return;}
   const date={y:+$("#eYear").value,m:+$("#eMonth").value,d:Math.max(1,+$("#eDay").value||1)};
   const shv=$("#eHour").value;const time=shv===""?null:{h:+shv,min:0};
@@ -1009,7 +1221,7 @@ $("#evSave").onclick=()=>{const title=$("#eName").value.trim();if(!title){toast(
   let end=null,endTime=null;
   if(eeD){end={y:+$("#eeYear").value||date.y,m:+$("#eeMonth").value,d:eeD};}
   if(ehv!==""){endTime={h:+ehv,min:0};if(!end)end={...date};}
-  const data={title,cat:$("#eCat").value.trim(),icon:$("#eIcon").value.trim()||"✦",color:evColor,timeline:$("#eTimeline").value,date,time,end,endTime,chars:[...evChars],body:$("#eBody").innerHTML};
+  const data={title,cat:$("#eCat").value.trim(),icon:$("#eIcon").value.trim()||"✦",color:evColor,timeline:$("#eTimeline").value,date,time,end,endTime,chars:[...evChars],body:$("#eBody").innerHTML,inCalendar:$("#eInCal").classList.contains("on"),onTimeline:$("#eOnTl").classList.contains("on")};
   if(evEditId)Object.assign(A().events.find(x=>x.id===evEditId),data);else A().events.push(Object.assign({id:uid()},data));
   save();closeOv("ovEvent");render();toast("Event saved ✦");};
 $("#evDelete").onclick=()=>{if(evEditId&&confirm("Delete this event?")){A().events=A().events.filter(x=>x.id!==evEditId);save();closeOv("ovEvent");render();}};
@@ -1042,7 +1254,8 @@ function renderDayPop(){const dt=dayPopDate;const isP=sameD(dt,A().present);
   $("#dayPresent").innerHTML=isP?`<div class="hint" style="color:var(--blush);font-weight:700">📍 This is the present day</div>`:`<button class="btn sm ghost" id="dayMarkPresent" style="width:100%">📍 Mark this day as the present</button>`;
   if(!isP)$("#dayMarkPresent").onclick=()=>{A().present={...dt};save();render();renderDayPop();toast("Marked as the present 📍");};
   const evs=eventsOn(dt);const bdays=birthdaysOn(dt);
-  let rows=bdays.map(ch=>`<div class="de-row" data-act="open-char" data-id="${ch.id}"><div class="di" style="background:var(--blush-s)">🎂</div><div>${esc(ch.name)}'s birthday</div></div>`).join("");
+  let rows=bdays.map(bi=>`<div class="de-row ${bi.ghost?"ghost":""}" data-act="open-char" data-id="${bi.ch.id}"><div class="di" style="background:var(--blush-s)">🎂</div><div>${esc(bi.ch.name)}${bi.born?" is born!":bi.age!=null?" turns "+bi.age:"'s birthday"}</div></div>`).join("");
+  rows+=deathsOn(dt).map(ch=>`<div class="de-row" data-act="open-char" data-id="${ch.id}"><div class="di" style="background:var(--panel-sunk)">🕯️</div><div>${esc(ch.name)} died</div></div>`).join("");
   rows+=evs.map(ev=>{const p=pal(ev.color);const t=eventTime(ev);return `<div class="de-row" data-ev="${ev.id}"><div class="di" style="background:${p.s}">${ev.icon||"✦"}</div><div style="flex:1;min-width:0"><div style="font-weight:700">${esc(ev.title)}</div><div style="font-size:11px;color:var(--ink-faint);font-weight:700">${t?fmtTime(t):"all-day"}${ev.cat?" · "+esc(ev.cat):""}</div></div></div>`;}).join("");
   $("#dayEvents").innerHTML=rows||`<div class="hint">No events yet — add one below 👇</div>`;$("#dayQuick").value="";}
 $("#dayEvents").addEventListener("click",e=>{const r=e.target.closest("[data-ev]");if(r){closeOv("ovDay");openEventView(r.dataset.ev);return;}
@@ -1076,8 +1289,13 @@ $("#chSave").onclick=()=>{const ch=A().characters.find(x=>x.id===chEditId);if(!c
 $("#chDelete").onclick=()=>{if(confirm("Delete this character?")){A().characters=A().characters.filter(x=>x.id!==chEditId);A().charView=null;save();closeOv("ovChar");render();}};
 
 function addCharQuestion(){const label=prompt("New question label (just for this character):","");if(label==null)return;
-  curChar().extraFields.push({id:"x"+uid(),label:label.trim()||"New question",type:"textarea",value:""});save();render();}
-function delCharQuestion(cid,fid){const ch=A().characters.find(c=>c.id===cid);ch.extraFields=ch.extraFields.filter(f=>f.id!==fid);save();render();}
+  const ch=curChar();const id="x"+uid();ch.extraFields.push({id,label:label.trim()||"New question",type:"textarea",value:""});
+  ch.fieldOrder=orderedQuestions(ch).map(q=>q.id);save();render();}
+function delQ(cid,qid,kind){const ch=A().characters.find(c=>c.id===cid);
+  if(!ch.hiddenFields)ch.hiddenFields=[];if(!ch.extraFields)ch.extraFields=[];
+  if(kind==="personal")ch.extraFields=ch.extraFields.filter(f=>f.id!==qid);
+  else{if(!ch.hiddenFields.includes(qid))ch.hiddenFields.push(qid);}
+  ch.fieldOrder=(ch.fieldOrder||[]).filter(x=>x!==qid);save();render();}
 function addGalleryImage(){pickImage(d=>{curChar().gallery.push({id:uid(),src:d,caption:""});save();render();toast("Image added 🖼");},1200);}
 let lightGid=null;
 function openLightbox(gid){lightGid=gid;const g=curChar().gallery.find(x=>x.id===gid);if(!g)return;$("#lightImg").src=g.src;$("#lightCap").value=g.caption||"";openOv("ovLight");}
@@ -1140,7 +1358,7 @@ function makeSample(){const u=newUniverse("The Shattered Isles","Where the twin 
   cal.seasons=[{name:"The Waking",color:"#6fd9b8",months:[0,1]},{name:"The Blaze",color:"#ffce5c",months:[2,3]},{name:"The Fading",color:"#ffae86",months:[4,5]}];
   u.present={y:1042,m:2,d:14};u.cursor={y:1042,m:2,d:14};
   const tMain=uid(),tSera=uid(),tKael=uid();
-  u.timelines=[{id:tMain,name:"Main plot",color:PALETTE[1].c},{id:tSera,name:"Seraphina's arc",color:PALETTE[6].c},{id:tKael,name:"Kael's arc",color:PALETTE[5].c}];
+  u.timelines=[{id:tMain,name:"Main plot",emoji:"⭐",color:PALETTE[1].c,startYear:1040,endYear:null},{id:tSera,name:"Seraphina's arc",emoji:"🧝‍♀️",color:PALETTE[6].c,startYear:1042,endYear:null},{id:tKael,name:"Kael's arc",emoji:"🔥",color:PALETTE[5].c,startYear:1042,endYear:1045}];
   u.fields=[{id:"species",label:"Species",type:"text"},{id:"role",label:"Role",type:"text"},{id:"kingdom",label:"Kingdom",type:"text"},{id:"powers",label:"Powers",type:"textarea"},{id:"personality",label:"Personality",type:"textarea"}];
   const c1=uid(),c2=uid(),c3=uid();
   u.characters=[
@@ -1153,8 +1371,9 @@ function makeSample(){const u=newUniverse("The Shattered Isles","Where the twin 
     {id:uid(),title:"Kael's oath at the forge",cat:"Turning point",icon:"⚔️",color:PALETTE[5].c,timeline:tKael,date:{y:1042,m:3,d:1},time:{h:9,min:0},end:null,endTime:null,chars:[c2],body:"He plunged the blade into the coals and swore he would never flee again."},
     {id:uid(),title:"The long march through the Fade",cat:"Journey",icon:"🥾",color:PALETTE[3].c,timeline:tMain,date:{y:1042,m:3,d:5},time:null,end:{y:1042,m:3,d:12},endTime:null,chars:[c1,c2,c3],body:"Seven days across the grey."},
     {id:uid(),title:"The Hollow goes quiet",cat:"Mystery",icon:"🌙",color:PALETTE[2].c,timeline:tMain,date:{y:1042,m:4,d:9},time:null,end:null,endTime:null,chars:[c3],body:"Not a single sprite has been seen for three days."}];
+  u.events.forEach((e,i)=>{e.inCalendar=true;e.onTimeline=i<3;});
   u.monthNotes[`1042-2`]="Tensions rising before the festival. Someone is watching Seraphina.";
-  state.universes.push(u);state.activeId=u.id;save();render();toast("Sample world created! Try the Year view 🧵");}
+  state.universes.push(u);state.activeId=u.id;migrate();save();render();toast("Sample world created! Try the Year view 🧵");}
 
 /* ============ BOOT ============ */
 load();migrate();render();
