@@ -303,6 +303,8 @@ h1,h2,h3,h4,.display{font-family:'Fredoka',sans-serif;font-weight:600;letter-spa
 .doc-hero .htext h2{font-size:clamp(26px,4vw,38px);font-weight:700;color:#fff;line-height:1.05;text-shadow:0 2px 10px rgba(0,0,0,.2);display:inline-block;max-width:100%;border-radius:8px;padding:2px 6px;margin:-2px -6px}
 .doc-hero .htext h2:focus{outline:none;background:rgba(255,255,255,.2)}
 .doc-hero .hsub{font-size:16px;font-weight:700;opacity:.95;margin-top:4px;color:#fff}
+.doc-cat{display:inline-flex;margin-top:9px;background:rgba(255,255,255,.28);color:#fff;font-family:'Fredoka';font-weight:600;font-size:12.5px;padding:4px 12px;border-radius:999px;cursor:pointer;transition:.13s}
+.doc-cat:hover{background:rgba(255,255,255,.45)}
 .doc-vitals{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .vital{background:rgba(255,255,255,.28);backdrop-filter:blur(4px);border-radius:13px;padding:8px 13px;color:#fff}
 .vital .vl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;opacity:.9}
@@ -339,6 +341,10 @@ h1,h2,h3,h4,.display{font-family:'Fredoka',sans-serif;font-weight:600;letter-spa
 .ftab.dropok{border-color:var(--mint);background:var(--mint-s);color:#0d5540;transform:scale(1.05)}
 .note-card.drag{opacity:.4}
 .note-card{cursor:grab}
+.note-wrap{position:relative}
+.note-del{position:absolute;top:-9px;right:-9px;z-index:6;width:28px;height:28px;border-radius:50%;border:2px solid var(--border);background:var(--panel);cursor:pointer;font-size:12px;box-shadow:var(--shadow);opacity:0;transition:.15s;display:grid;place-items:center}
+.note-wrap:hover .note-del{opacity:1}
+.note-del:hover{border-color:var(--coral);background:var(--coral-s);transform:scale(1.1)}
 .notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .note-card{background:var(--panel);border:2px solid var(--border);border-radius:16px;padding:16px;cursor:pointer;transition:.14s;min-height:120px;display:flex;flex-direction:column;position:relative;box-shadow:0 4px 0 var(--border)}
 .note-card:hover{transform:translateY(-3px) rotate(-.5deg);box-shadow:var(--shadow)}
@@ -467,7 +473,13 @@ input[type=color]{padding:3px;height:46px;cursor:pointer}
       <div class="field"><label>Category</label><input id="eCat" placeholder="Festival, Battle…" /></div>
     </div>
     <div class="field"><label>Timeline (for the Year view)</label><select id="eTimeline"></select></div>
-    <div class="field"><label>Show this event in</label><div class="multiselect"><span class="mstag" id="eInCal"><span class="dot" style="background:var(--sky)"></span>🗓️ Calendar</span><span class="mstag" id="eOnTl"><span class="dot" style="background:var(--grape)"></span>📜 Timeline thread</span></div></div>
+    <div class="field"><label>Show this event in</label><div class="multiselect" id="eScope">
+      <span class="mstag" data-view="year"><span class="dot" style="background:var(--butter)"></span>Year</span>
+      <span class="mstag" data-view="month"><span class="dot" style="background:var(--mint)"></span>Month</span>
+      <span class="mstag" data-view="week"><span class="dot" style="background:var(--sky)"></span>Week</span>
+      <span class="mstag" data-view="day"><span class="dot" style="background:var(--blush)"></span>Day</span>
+      <span class="mstag" id="eOnTl"><span class="dot" style="background:var(--grape)"></span>📜 Timeline</span></div>
+      <div class="hint">Turning on a broader view (e.g. Year) auto-fills the narrower ones — a big event shows everywhere. Then uncheck any you don't want.</div></div>
     <div class="field"><div class="sublabel">Starts</div>
       <div class="row4"><input id="eDay" type="number" min="1" placeholder="Day" /><select id="eMonth"></select><input id="eYear" type="number" placeholder="Yr" /><select id="eHour"></select></div></div>
     <div class="field"><div class="sublabel">Ends — optional (for multi-day or timed events)</div>
@@ -593,7 +605,7 @@ input[type=color]{padding:3px;height:46px;cursor:pointer}
 
 <script>
 "use strict";
-const VERSION="1.7";
+const VERSION="1.8";
 const LS="chronicle.v2";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -642,7 +654,8 @@ function migrate(){(state.universes||[]).forEach(u=>{const c=u.calendar;
   if(!u.customOrders)u.customOrders=[];if(!u.charSort)u.charSort="eldest";if(u.tlSel===undefined)u.tlSel=null;if(u.tlRange===undefined)u.tlRange=null;
   const defTl=u.timelines[0].id;
   (u.events||[]).forEach(ev=>{if(ev.time===undefined)ev.time=null;if(ev.end===undefined)ev.end=null;if(ev.endTime===undefined)ev.endTime=null;if(!ev.timeline)ev.timeline=defTl;
-    if(ev.inCalendar===undefined)ev.inCalendar=true;if(ev.onTimeline===undefined)ev.onTimeline=false;});
+    if(ev.onTimeline===undefined)ev.onTimeline=false;
+    if(!ev.cal){const on=ev.inCalendar!==false;ev.cal={year:on,month:on,week:on,day:on};}});
   (u.characters||[]).forEach(ch=>{if(ch.avatar===undefined)ch.avatar=null;if(!ch.gallery)ch.gallery=[];
     if(ch.death===undefined)ch.death=null;if(!ch.extraFields)ch.extraFields=[];if(!ch.values)ch.values={};
     if(!ch.hiddenFields)ch.hiddenFields=[];if(!ch.fieldOrder)ch.fieldOrder=[];if(ch.category===undefined)ch.category="";
@@ -736,8 +749,10 @@ function calendarHTML(){const u=A();const mode=u.mode||"month";clampCursor();con
   const head=`<div class="cal-top">${controls}<div class="cal-title">${esc(title)}<small>${esc(sub)}</small></div></div>`;
   let view= mode==="year"?yearView(): mode==="month"?monthView(): mode==="week"?weekView():dayView();
   return head+view;}
-const calEvents=()=>A().events.filter(e=>e.inCalendar!==false);
-function eventsOn(dt){const abs=toAbs(dt);return calEvents().filter(ev=>{const s=toAbs(ev.date),e=ev.end?toAbs(ev.end):s;return abs>=Math.min(s,e)&&abs<=Math.max(s,e);}).sort((a,b)=>{const ta=eventTime(a),tb=eventTime(b);const va=ta?ta.h*60+ta.min:-1,vb=tb?tb.h*60+tb.min:-1;return va-vb;});}
+const CAL_VIEWS=["year","month","week","day"];
+const inAnyCal=e=>!!(e.cal&&(e.cal.year||e.cal.month||e.cal.week||e.cal.day));
+const calEvents=v=>A().events.filter(e=>e.cal&&e.cal[v]);
+function eventsOn(dt,view){view=view||"day";const abs=toAbs(dt);return calEvents(view).filter(ev=>{const s=toAbs(ev.date),e=ev.end?toAbs(ev.end):s;return abs>=Math.min(s,e)&&abs<=Math.max(s,e);}).sort((a,b)=>{const ta=eventTime(a),tb=eventTime(b);const va=ta?ta.h*60+ta.min:-1,vb=tb?tb.h*60+tb.min:-1;return va-vb;});}
 function bdayInfo(ch,dt){const b=ch.birthday;let ghost=false,born=false,age=null,note="";
   if(b.y!=null){const bornAbs=toAbs({y:b.y,m:b.m,d:b.d}),cur=toAbs(dt);
     if(cur<bornAbs){ghost=true;note="not yet born";}
@@ -748,7 +763,7 @@ function bdayInfo(ch,dt){const b=ch.birthday;let ghost=false,born=false,age=null
 function birthdaysOn(dt){return A().characters.filter(ch=>ch.birthday&&ch.birthday.d!=null&&ch.birthday.m===dt.m&&ch.birthday.d===dt.d).map(ch=>bdayInfo(ch,dt));}
 function deathsOn(dt){return A().characters.filter(ch=>ch.death&&ch.death.d!=null&&ch.death.y!=null&&ch.death.m===dt.m&&ch.death.d===dt.d&&ch.death.y===dt.y);}
 function bdayLabelShort(bi){const f=bi.ch.name.split(" ")[0];return bi.born?`🎂 ${f} born`:bi.ghost?`🎂 ${f}`:bi.age!=null?`🎂 ${f} ${bi.age}`:`🎂 ${f}`;}
-function eventsInMonth(y,m){return calEvents().filter(ev=>ev.date.y===y&&ev.date.m===m);}
+function eventsInMonth(y,m){return calEvents("year").filter(ev=>ev.date.y===y&&ev.date.m===m);}
 function evChip(ev,big){const p=pal(ev.color);const t=eventTime(ev);const ts=t?`<span style="opacity:.75">${ev.endTime?fmtTime(t)+"–"+fmtTime(ev.endTime):fmtTime(t)}</span> `:"";
   return `<div class="tchip ${big?"big":""}" data-act="open-event" data-id="${ev.id}" style="background:${p.s};border-left:3px solid ${p.c};color:${p.ink}">${ts}${ev.icon||"✦"} ${esc(ev.title)}</div>`;}
 
@@ -760,7 +775,7 @@ function yearView(){const u=A();const y=u.cursor.y;const months=CAL().months;
   let cells=`<div class="yg-corner"></div>`;
   tls.forEach(tl=>{cells+=`<div class="yg-head"><span class="lh-av" style="background:linear-gradient(140deg,${tl.color},${shade(tl.color,-25)})">${tl.emoji||"🧵"}</span><span class="hn" data-act="tl-edit" data-id="${tl.id}">${esc(tl.name)}</span><span class="tlx" data-act="tl-edit" data-id="${tl.id}">✎</span></div>`;});
   months.forEach((mo,m)=>{cells+=`<div class="yg-mlabel">${esc(mo.name.slice(0,3))}</div>`;
-    tls.forEach(tl=>{const evs=u.events.filter(e=>e.timeline===tl.id&&e.date.y===y&&e.date.m===m).sort((a,b)=>a.date.d-b.date.d);
+    tls.forEach(tl=>{const evs=u.events.filter(e=>e.timeline===tl.id&&e.cal&&e.cal.year&&e.date.y===y&&e.date.m===m).sort((a,b)=>a.date.d-b.date.d);
       const blocks=evs.map(ev=>{const p=pal(ev.color);const t=eventTime(ev);
         const span=ev.end&&(ev.end.m!==ev.date.m||ev.end.y!==ev.date.y||ev.end.d!==ev.date.d)?`<span class="tl-d">${ev.date.d} → ${ev.end.d} ${esc(CAL().months[ev.end.m].name.slice(0,3))}</span>`:`<span class="tl-d">${esc(CAL().months[m].name.slice(0,3))} ${ev.date.d}${t?" · "+fmtTime(t):""}</span>`;
         return `<div class="tl-ev" data-act="open-event" data-id="${ev.id}" style="background:${p.s};border-color:${p.c};color:${p.ink}">${span}${ev.icon||"✦"} ${esc(ev.title)}</div>`;}).join("");
@@ -771,11 +786,11 @@ function yearView(){const u=A();const y=u.cursor.y;const months=CAL().months;
 const RB_PAD=0.06;const rbMap=f=>((RB_PAD+clamp(f,0,1)*(1-2*RB_PAD))*100).toFixed(2);
 function ribbonHTML(mode){const u=A();let items=[],ticks=[];
   if(mode==="day"){const dt=u.cursor;
-    eventsOn(dt).forEach(e=>{const t=eventTime(e);if(!t&&!sameD(e.date,dt))return;items.push({frac:t?clamp((t.h+(t.min||0)/60)/24,0,1):0,e});});
+    eventsOn(dt,"day").forEach(e=>{const t=eventTime(e);if(!t&&!sameD(e.date,dt))return;items.push({frac:t?clamp((t.h+(t.min||0)/60)/24,0,1):0,e});});
     for(let h=0;h<24;h+=3)ticks.push({frac:h/24,label:hourLabel(h)});
   }else{const start=weekStart(u.cursor),N=weekLen();
     for(let i=0;i<N;i++){const dt=addDays(start,i);ticks.push({frac:(i+0.5)/N,label:CAL().weekdays[weekdayOf(dt)].slice(0,3)+" "+dt.d});
-      eventsOn(dt).forEach(e=>{if(!sameD(e.date,dt))return;const t=eventTime(e);items.push({frac:clamp((i+(t?(t.h+(t.min||0)/60)/24:0.5))/N,0,1),e});});}}
+      eventsOn(dt,"week").forEach(e=>{if(!sameD(e.date,dt))return;const t=eventTime(e);items.push({frac:clamp((i+(t?(t.h+(t.min||0)/60)/24:0.5))/N,0,1),e});});}}
   items.sort((a,b)=>a.frac-b.frac);if(!items.length)return "";
   const dots=items.map(it=>{const p=pal(it.e.color);return `<div class="rb-dot" data-act="open-event" data-id="${it.e.id}" style="left:${rbMap(it.frac)}%;background:${p.c}"></div>`;}).join("");
   const lbls=items.map(it=>{const t=eventTime(it.e);return `<div class="rb-lbl" data-frac="${it.frac}" data-act="open-event" data-id="${it.e.id}" style="left:${rbMap(it.frac)}%">${it.e.icon||"✦"} ${esc(it.e.title)}${t?" · "+fmtTime(t):""}</div>`;}).join("");
@@ -788,7 +803,7 @@ function layoutRibbon(){const rb=document.querySelector(".ribbon");if(!rb)return
     let r=0;while(r<rowRight.length&&left<rowRight[r]+8)r++;rowRight[r]=left+w;
     l.style.left=left+"px";l.style.transform="none";l.style.bottom=(30+r*rowH)+"px";});
   rb.style.height=(44+Math.max(1,rowRight.length)*rowH)+"px";}
-function dayCellChips(dt){const evs=eventsOn(dt);const bdays=birthdaysOn(dt);const deaths=deathsOn(dt);
+function dayCellChips(dt){const evs=eventsOn(dt,"month");const bdays=birthdaysOn(dt);const deaths=deathsOn(dt);
   const bchip=bdays.map(bi=>`<div class="dayev ${bi.ghost?"ghost":""}" data-act="open-char" data-id="${bi.ch.id}" style="background:var(--blush-s);color:#7a2350">${esc(bdayLabelShort(bi))}</div>`).join("");
   const dchip=deaths.map(ch=>`<div class="dayev" data-act="open-char" data-id="${ch.id}" style="background:var(--panel-sunk);color:var(--ink-soft)">🕯️ ${esc(ch.name.split(" ")[0])}</div>`).join("");
   const chips=evs.slice(0,3).map(ev=>{const p=pal(ev.color);return `<div class="dayev" data-act="open-event" data-id="${ev.id}" style="background:${p.s};color:${p.ink}">${ev.icon||"✦"} ${esc(ev.title)}</div>`;}).join("");
@@ -813,12 +828,12 @@ function weekView(){const u=A();const N=weekLen();const start=weekStart(u.cursor
   const days=[];for(let i=0;i<N;i++)days.push(addDays(start,i));
   const gt=`grid-template-columns:56px repeat(${N},minmax(104px,1fr))`;
   let hdr=`<div class="hg-corner"></div>`+days.map(dt=>{const isP=sameD(dt,u.present);return `<div class="hg-dh ${isP?"present":""}" data-act="goday" data-y="${dt.y}" data-m="${dt.m}" data-d="${dt.d}"><span>${esc(CAL().weekdays[weekdayOf(dt)].slice(0,3))}</span><b>${dt.d}</b></div>`;}).join("");
-  let ad=`<div class="hg-allday-lbl">all-day</div>`+days.map(dt=>{const evs=eventsOn(dt).filter(e=>!eventTime(e));const bd=birthdaysOn(dt);const de=deathsOn(dt);
+  let ad=`<div class="hg-allday-lbl">all-day</div>`+days.map(dt=>{const evs=eventsOn(dt,"week").filter(e=>!eventTime(e));const bd=birthdaysOn(dt);const de=deathsOn(dt);
     const chips=bd.map(bi=>`<div class="tchip ${bi.ghost?"ghost":""}" style="background:var(--blush-s);color:#7a2350">${esc(bdayLabelShort(bi))}</div>`).join("")+de.map(ch=>`<div class="tchip" style="background:var(--panel-sunk);color:var(--ink-soft)">🕯️ ${esc(ch.name.split(" ")[0])}</div>`).join("")+evs.map(e=>evChip(e)).join("");
     return `<div class="hg-ad" data-act="day-pop" data-y="${dt.y}" data-m="${dt.m}" data-d="${dt.d}">${chips}</div>`;}).join("");
   let rows="";
   for(let h=0;h<24;h++){rows+=`<div class="hg-hour">${hourLabel(h)}</div>`+days.map(dt=>{const isP=sameD(dt,u.present);
-      const evs=eventsOn(dt).filter(e=>{const t=eventTime(e);return t&&t.h===h&&sameD(e.date,dt);});
+      const evs=eventsOn(dt,"week").filter(e=>{const t=eventTime(e);return t&&t.h===h&&sameD(e.date,dt);});
       return `<div class="hg-cell ${isP?"present-col":""}" data-act="hour-add" data-y="${dt.y}" data-m="${dt.m}" data-d="${dt.d}" data-h="${h}">${evs.map(e=>evChip(e,true)).join("")}</div>`;}).join("");}
   return ribbonHTML("week")+`<div class="hg-scroll"><div class="hg" style="${gt}">${hdr}${ad}${rows}</div></div>`;}
 
@@ -826,13 +841,13 @@ function miniMonthHTML(y,m,seld){const u=A();const w=weekLen();const mo=CAL().mo
   const heads=CAL().weekdays.map(d=>`<div class="mh">${esc(d[0])}</div>`).join("");
   let cells="";for(let i=0;i<offset;i++)cells+=`<div class="md blank"></div>`;
   for(let d=1;d<=mo.days;d++){const dt={y,m,d};const isSel=d===seld;const isP=sameD(dt,u.present);
-    const has=eventsOn(dt).length||birthdaysOn(dt).length||deathsOn(dt).length;
+    const has=eventsOn(dt,"day").length||birthdaysOn(dt).length||deathsOn(dt).length;
     cells+=`<div class="md ${isSel?"sel":""} ${!isSel&&isP?"present":""} ${has&&!isSel?"hasev":""}" data-act="goday" data-y="${y}" data-m="${m}" data-d="${d}"><span class="mdd">${d}</span></div>`;}
   return `<div class="card mini-cal"><div class="mc-h">${esc(mo.name)} ${esc(yearLabel(y))}</div>
     <div class="mini-grid" style="grid-template-columns:repeat(${w},1fr)">${heads}${cells}</div>
     <div class="daynav"><button class="btn icon sm" data-act="cal-prev">‹</button><button class="btn sm today" data-act="cal-today">📍 Today</button><button class="btn icon sm" data-act="cal-next">›</button></div></div>`;}
 
-function dayEventListHTML(dt){const evs=eventsOn(dt);const bdays=birthdaysOn(dt);const deaths=deathsOn(dt);
+function dayEventListHTML(dt){const evs=eventsOn(dt,"day");const bdays=birthdaysOn(dt);const deaths=deathsOn(dt);
   let list=bdays.map(bi=>{const ch=bi.ch;const meta=bi.born?"🎉 Born today!":bi.ghost&&bi.note==="not yet born"?"Not yet born · a ghostly foreshadowing":bi.ghost?(bi.age!=null?"Would have turned "+bi.age+" today":"Remembered"):bi.age!=null?"Turns "+bi.age+" today":"Birthday";return `<div class="eventrow ${bi.ghost?"ghost":""}" data-act="open-char" data-id="${ch.id}" style="border-color:var(--blush)"><div class="eico" style="background:var(--blush-s)">🎂</div><div><h4>${esc(ch.name)}'s birthday</h4><div class="emeta">${meta}</div></div></div>`;}).join("");
   list+=deaths.map(ch=>`<div class="eventrow" data-act="open-char" data-id="${ch.id}" style="border-color:var(--ink-faint)"><div class="eico" style="background:var(--panel-sunk)">🕯️</div><div><h4>${esc(ch.name)} passed away</h4><div class="emeta">In memoriam</div></div></div>`).join("");
   list+=evs.map(ev=>{const p=pal(ev.color);const snip=stripHtml(ev.body);const t=eventTime(ev);
@@ -846,17 +861,23 @@ function dayEventListHTML(dt){const evs=eventsOn(dt);const bdays=birthdaysOn(dt)
 
 /* DAY — hours on LEFT, drag to block hours */
 function dayView(){const u=A();const dt=u.cursor;const HR=48;
-  const dayEvts=eventsOn(dt);
+  const dayEvts=eventsOn(dt,"day");
   const timed=dayEvts.filter(e=>eventTime(e)&&sameD(e.date,dt));
   const allday=dayEvts.filter(e=>!eventTime(e)||!sameD(e.date,dt));
   let hrs="";for(let h=0;h<24;h++)hrs+=`<div class="hr">${hourLabel(h)}</div>`;
-  const blocks=timed.map(ev=>{const p=pal(ev.color);const t=eventTime(ev);const startH=t.h+(t.min||0)/60;
-    let endH; if(ev.endTime){endH=(ev.end&&!sameD(ev.end,dt))?24:(ev.endTime.h+(ev.endTime.min||0)/60);} else endH=startH+44/HR;
-    if(endH<=startH)endH=startH+44/HR;
-    const top=startH*HR, height=Math.max(28,(endH-startH)*HR-4);
-    const range=ev.endTime?`${fmtTime(t)}–${fmtTime(ev.endTime)}`:fmtTime(t);
-    const snip=stripHtml(ev.body);
-    return `<div class="tl-block" data-act="open-event" data-id="${ev.id}" style="top:${top}px;height:${height}px;background:${p.s};border-left-color:${p.c};color:${p.ink}"><b>${range}</b> ${ev.icon||""} ${esc(ev.title)}${snip&&height>66?`<div class="tl-body">${esc(snip)}</div>`:""}</div>`;}).join("");
+  const laid=timed.map(ev=>{const t=eventTime(ev);const startH=t.h+(t.min||0)/60;
+    let endH=ev.endTime?((ev.end&&!sameD(ev.end,dt))?24:(ev.endTime.h+(ev.endTime.min||0)/60)):startH+44/HR;
+    if(endH<=startH)endH=startH+44/HR;return {ev,startH,endH};});
+  laid.sort((a,b)=>a.startH-b.startH||a.endH-b.endH);
+  let cl=[],clEnd=-1;const clusters=[];
+  laid.forEach(x=>{if(cl.length&&x.startH>=clEnd){clusters.push(cl);cl=[];clEnd=-1;}cl.push(x);clEnd=Math.max(clEnd,x.endH);});
+  if(cl.length)clusters.push(cl);
+  clusters.forEach(g=>{const colEnd=[];g.forEach(x=>{let c=0;for(;c<colEnd.length;c++){if(colEnd[c]<=x.startH+1e-6)break;}x.col=c;colEnd[c]=x.endH;});g.forEach(x=>x.ncols=colEnd.length);});
+  const blocks=laid.map(({ev,startH,endH,col,ncols})=>{const p=pal(ev.color);const t=eventTime(ev);
+    const top=startH*HR,height=Math.max(28,(endH-startH)*HR-4);
+    const left=`calc(${(col/ncols*100).toFixed(3)}% + 4px)`,width=`calc(${(100/ncols).toFixed(3)}% - 8px)`;
+    const range=ev.endTime?`${fmtTime(t)}–${fmtTime(ev.endTime)}`:fmtTime(t);const snip=stripHtml(ev.body);
+    return `<div class="tl-block" data-act="open-event" data-id="${ev.id}" style="top:${top}px;height:${height}px;left:${left};width:${width};right:auto;background:${p.s};border-left-color:${p.c};color:${p.ink}"><b>${range}</b> ${ev.icon||""} ${esc(ev.title)}${snip&&height>66?`<div class="tl-body">${esc(snip)}</div>`:""}</div>`;}).join("");
   const track=`<div class="day-track" data-date='${JSON.stringify(dt)}' style="height:${24*HR}px">${blocks}</div>`;
   const adStrip=`<div class="allday-strip" data-act="day-pop" data-d="${dt.d}">${allday.map(e=>evChip(e)).join("")||'<span class="hint">No all-day events — click to add one</span>'}</div>`;
   return ribbonHTML("day")+`<div class="day-layout">
@@ -869,7 +890,7 @@ function dayView(){const u=A();const dt=u.cursor;const HR=48;
   </div>`;}
 
 /* ---- CHARACTERS ---- */
-const SORT_LABELS=[["eldest","Eldest first"],["youngest","Youngest first"],["created","Recently added"],["created-old","Oldest added"],["az","A → Z"],["colour","By colour 🌈"],["events-most","Most events"],["events-least","Fewest events"]];
+const SORT_LABELS=[["eldest","Eldest first"],["youngest","Youngest first"],["created","Recently added"],["created-old","Oldest added"],["az","A → Z"],["colour","By colour"],["events-most","Most events"],["events-least","Fewest events"]];
 function hexHue(hex){try{const n=parseInt(hex.slice(1),16);let r=((n>>16)&255)/255,g=((n>>8)&255)/255,b=(n&255)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360;}return h;}catch(e){return 0;}}
 function eventCount(ch){return A().events.filter(e=>(e.chars||[]).includes(ch.id)).length;}
 function birthAbs(ch){return ch.birthday&&ch.birthday.d!=null?toAbs(ch.birthday):null;}
@@ -943,7 +964,7 @@ function charDocHTML(ch){if(!ch)return charactersHTML();const u=A();
   const gcells=ch.gallery.map(g=>`<div class="gcell" data-act="open-image" data-gid="${g.id}"><img src="${g.src}" />${g.caption?`<div class="cap">${esc(g.caption)}</div>`:""}</div>`).join("");
   const folders=ch.noteFolders;let active=folders.find(f=>f.id===ch.activeFolder)||folders[0];if(active&&ch.activeFolder!==active.id)ch.activeFolder=active.id;
   const ftabs=folders.map(f=>{const on=active&&f.id===active.id;return `<div class="ftab ${on?"on":""}" data-act="folder" data-fid="${f.id}" data-folder="${f.id}">📁 ${esc(f.name)} <span class="fx">${f.notes.length}</span>${on?` <span data-act="rename-folder" data-fid="${f.id}" class="qdel" title="Rename">✎</span>`:""}${folders.length>1?` <span data-act="del-folder" data-fid="${f.id}" class="qdel" title="Delete folder (notes move to the next folder)">✕</span>`:""}</div>`;}).join("")+`<div class="ftab add" data-act="add-folder">➕ Folder</div>`;
-  const notes=(active?active.notes:[]).map(n=>`<div class="note-card" draggable="true" data-act="open-note" data-fid="${active.id}" data-nid="${n.id}"><button class="btn icon sm ghost ndel" data-act="del-note" data-fid="${active.id}" data-nid="${n.id}">🗑</button><h4>${esc(n.title||"Untitled")}</h4><div class="nsnip">${esc(stripHtml(n.body)||"Empty note…")}</div></div>`).join("");
+  const notes=(active?active.notes:[]).map(n=>`<div class="note-wrap"><button class="note-del" data-act="del-note" data-fid="${active.id}" data-nid="${n.id}" title="Delete note">🗑</button><div class="note-card" draggable="true" data-act="open-note" data-fid="${active.id}" data-nid="${n.id}"><h4>${esc(n.title||"Untitled")}</h4><div class="nsnip">${esc(stripHtml(n.body)||"Empty note…")}</div></div></div>`).join("");
   return `<div class="doc">
     <div class="doc-back"><button class="btn sm ghost" data-act="back-chars">← All characters</button></div>
     <div class="doc-hero" style="background:linear-gradient(135deg,${ch.color},${shade(ch.color,-28)})">
@@ -953,6 +974,7 @@ function charDocHTML(ch){if(!ch)return charactersHTML();const u=A();
         <div class="doc-av" data-act="edit-meta" style="background:linear-gradient(140deg,${shade(ch.color,20)},${shade(ch.color,-30)})">${avatarInner(ch)}<div class="camera">📷</div></div>
         <div class="htext"><h2 class="editable-name" contenteditable="true" data-edit="name" data-cid="${ch.id}" spellcheck="false">${esc(ch.name||"")}</h2>
           <div class="hsub">${esc(ch.values.role||ch.values.species||"Character")}${dead?" · 🕯️ deceased":""}</div>
+          <div class="doc-cat" data-act="set-category">${ch.category?"🏷 "+esc(ch.category):"🏷 ＋ Add a category"}</div>
           <div class="doc-vitals">${vitals.join("")||'<div class="vital"><div class="vl">Tip</div><div class="vv">Add a birthday in “Edit details”</div></div>'}</div>
         </div></div></div>
     <div class="doc-sec"><div class="sec-h">📋 Profile <div class="spacer"></div><button class="btn sm ghost" data-act="edit-fields">⚙️ Shared questions</button></div>
@@ -1000,7 +1022,7 @@ function tlTop(dt){const u=A();const nM=CAL().months.length;return ((dt.y-u.tlRa
 function timelineTabHTML(){const u=A();
   const board=u.events.filter(e=>e.onTimeline).sort((a,b)=>toAbs(a.date)-toAbs(b.date));
   const off=u.events.filter(e=>!e.onTimeline).sort((a,b)=>toAbs(a.date)-toAbs(b.date));
-  const pickRow=(e,onT)=>{const p=pal(e.color);return `<div class="tb-pick ${onT?"on":""} ${u.tlSel===e.id?"cur":""}" data-act="${onT?"tb-goto":"tb-toggle"}" data-id="${e.id}"><div class="tb-pi" style="background:${p.s}">${e.icon||"✦"}</div><div style="flex:1;min-width:0"><div class="tb-pt">${esc(e.title)}</div><div class="tb-pd">${esc(dtShort(e.date))}${e.inCalendar===false?" · timeline-only":""}</div></div><button class="btn icon sm ghost" data-act="tb-toggle" data-id="${e.id}" title="${onT?"Remove from timeline":"Add to timeline"}">${onT?"✓":"＋"}</button></div>`;};
+  const pickRow=(e,onT)=>{const p=pal(e.color);return `<div class="tb-pick ${onT?"on":""} ${u.tlSel===e.id?"cur":""}" data-act="${onT?"tb-goto":"tb-toggle"}" data-id="${e.id}"><div class="tb-pi" style="background:${p.s}">${e.icon||"✦"}</div><div style="flex:1;min-width:0"><div class="tb-pt">${esc(e.title)}</div><div class="tb-pd">${esc(dtShort(e.date))}${!inAnyCal(e)?" · timeline-only":""}</div></div><button class="btn icon sm ghost" data-act="tb-toggle" data-id="${e.id}" title="${onT?"Remove from timeline":"Add to timeline"}">${onT?"✓":"＋"}</button></div>`;};
   const onList=board.length?board.map(e=>pickRow(e,true)).join(""):`<div class="hint">Nothing on the timeline yet — add events below.</div>`;
   const offList=off.length?off.map(e=>pickRow(e,false)).join(""):`<div class="hint">Every event is on the timeline.</div>`;
   const center=board.length?tbCenterHTML(board):`<div class="empty" style="padding:70px 20px"><div class="big">📜</div><h3>Your timeline is empty</h3><p>Add events from the left, or make a new timeline-only event.</p></div>`;
@@ -1096,6 +1118,7 @@ document.addEventListener("click",e=>{
     case "edit-meta":openChar(A().charView);break;
     case "edit-fields":openFields();break;
     case "open-cal":openCal();break;
+    case "set-category":setCategory();break;
     case "add-question":addCharQuestion();break;
     case "del-q":delQ(D.cid,D.qid,D.kind);break;
     case "add-image":addGalleryImage();break;
@@ -1121,6 +1144,9 @@ document.addEventListener("focusout",e=>{const el=e.target.closest("[data-edit]"
   save();});
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape")closeAllOv();
+  if(e.key==="Tab"){const t=e.target;
+    if(t.isContentEditable&&t.classList&&t.classList.contains("rte")){e.preventDefault();document.execCommand("insertText",false,"     ");return;}
+    if(t.tagName==="TEXTAREA"){e.preventDefault();const s=t.selectionStart,en=t.selectionEnd;t.value=t.value.slice(0,s)+"     "+t.value.slice(en);t.selectionStart=t.selectionEnd=s+5;t.dispatchEvent(new Event("input",{bubbles:true}));return;}}
   const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||document.activeElement.isContentEditable;
   if(!typing&&A()&&A().tab==="calendar"&&!A().charView&&!$$(".overlay.open").length){
     if(e.key==="ArrowLeft")calNav(-1);if(e.key==="ArrowRight")calNav(1);}});
@@ -1149,7 +1175,7 @@ document.addEventListener("drop",e=>{if(!roDrag)return;const it=e.target.closest
 document.addEventListener("dragend",()=>{roDrag=null;$$(".reorder-list .ro-item").forEach(r=>r.classList.remove("drag","over"));});
 let tbClickTimer=null;
 document.addEventListener("click",e=>{const c=e.target.closest("[data-tbev]");
-  if(c){clearTimeout(tbClickTimer);const id=c.dataset.tbev;tbClickTimer=setTimeout(()=>{A().tlSel=id;save();render();},210);return;}
+  if(c){clearTimeout(tbClickTimer);const id=c.dataset.tbev;tbClickTimer=setTimeout(()=>{A().tlSel=(A().tlSel===id?null:id);save();render();},210);return;}
   if(A()&&A().tab==="timeline"&&A().tlSel&&e.target.closest("#ttScroll")){A().tlSel=null;save();render();}});
 document.addEventListener("dblclick",e=>{const c=e.target.closest("[data-tbev]");if(!c)return;clearTimeout(tbClickTimer);openEventView(c.dataset.tbev);});
 let noteDrag=null;
@@ -1253,7 +1279,8 @@ function openEventEdit(id,opts){opts=opts||{};$("#ovEvent .rte-tools").innerHTML
   $("#eSwatch").innerHTML=PALETTE.map(p=>`<div class="swatch ${p.c===evColor?"sel":""}" data-col="${p.c}" style="background:${p.c}"></div>`).join("");
   $("#eTimeline").innerHTML=u.timelines.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("");
   $("#eTimeline").value=ev?ev.timeline:(opts.timeline||u.timelines[0].id);
-  $("#eInCal").classList.toggle("on",ev?ev.inCalendar!==false:opts.inCalendar!==false);
+  const dflt=opts.inCalendar!==false;const cal=ev?ev.cal:{year:dflt,month:dflt,week:dflt,day:dflt};
+  CAL_VIEWS.forEach(v=>$("#eScope [data-view='"+v+"']").classList.toggle("on",!!(cal&&cal[v])));
   $("#eOnTl").classList.toggle("on",ev?!!ev.onTimeline:!!opts.onTimeline);
   const date=ev?ev.date:(opts.date||{...u.cursor});$("#eDay").value=date.d;fillMonthSelect($("#eMonth"),date.m);$("#eYear").value=date.y;
   $("#eMonth").previousElementSibling;
@@ -1266,8 +1293,10 @@ function openEventEdit(id,opts){opts=opts||{};$("#ovEvent .rte-tools").innerHTML
   closeOv("ovEventView");openOv("ovEvent");setTimeout(()=>$("#eName").focus(),60);}
 $("#eSwatch").addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(!b)return;evColor=b.dataset.col;$$("#eSwatch .swatch").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");});
 $("#eChars").addEventListener("click",e=>{const b=e.target.closest("[data-cid]");if(!b)return;const cid=b.dataset.cid;if(evChars.includes(cid)){evChars=evChars.filter(x=>x!==cid);b.classList.remove("on");}else{evChars.push(cid);b.classList.add("on");}});
-$("#eInCal").addEventListener("click",()=>$("#eInCal").classList.toggle("on"));
-$("#eOnTl").addEventListener("click",()=>$("#eOnTl").classList.toggle("on"));
+$("#eScope").addEventListener("click",e=>{const t=e.target.closest(".mstag");if(!t)return;
+  if(t.id==="eOnTl"){t.classList.toggle("on");return;}
+  const v=t.dataset.view,on=!t.classList.contains("on");t.classList.toggle("on",on);
+  if(on){const idx=CAL_VIEWS.indexOf(v);CAL_VIEWS.slice(idx+1).forEach(nv=>$("#eScope [data-view='"+nv+"']").classList.add("on"));}});
 $("#evSave").onclick=()=>{const title=$("#eName").value.trim();if(!title){toast("Give the event a title");return;}
   const date={y:+$("#eYear").value,m:+$("#eMonth").value,d:Math.max(1,+$("#eDay").value||1)};
   const shv=$("#eHour").value;const time=shv===""?null:{h:+shv,min:0};
@@ -1275,7 +1304,8 @@ $("#evSave").onclick=()=>{const title=$("#eName").value.trim();if(!title){toast(
   let end=null,endTime=null;
   if(eeD){end={y:+$("#eeYear").value||date.y,m:+$("#eeMonth").value,d:eeD};}
   if(ehv!==""){endTime={h:+ehv,min:0};if(!end)end={...date};}
-  const data={title,cat:$("#eCat").value.trim(),icon:$("#eIcon").value.trim()||"✦",color:evColor,timeline:$("#eTimeline").value,date,time,end,endTime,chars:[...evChars],body:$("#eBody").innerHTML,inCalendar:$("#eInCal").classList.contains("on"),onTimeline:$("#eOnTl").classList.contains("on")};
+  const cal={};CAL_VIEWS.forEach(v=>cal[v]=$("#eScope [data-view='"+v+"']").classList.contains("on"));
+  const data={title,cat:$("#eCat").value.trim(),icon:$("#eIcon").value.trim()||"✦",color:evColor,timeline:$("#eTimeline").value,date,time,end,endTime,chars:[...evChars],body:$("#eBody").innerHTML,cal,onTimeline:$("#eOnTl").classList.contains("on")};
   if(evEditId)Object.assign(A().events.find(x=>x.id===evEditId),data);else A().events.push(Object.assign({id:uid()},data));
   save();closeOv("ovEvent");render();toast("Event saved ✦");};
 $("#evDelete").onclick=()=>{if(evEditId&&confirm("Delete this event?")){A().events=A().events.filter(x=>x.id!==evEditId);save();closeOv("ovEvent");render();}};
@@ -1308,7 +1338,7 @@ function renderDayPop(){const dt=dayPopDate;const isP=sameD(dt,A().present);
   $("#dayTitle").innerHTML=`${dt.d} ${esc(CAL().months[dt.m].name)}<span style="font-size:12px;color:var(--ink-faint);font-weight:600;margin-left:8px">${esc(CAL().weekdays[weekdayOf(dt)])}</span>`;
   $("#dayPresent").innerHTML=isP?`<div class="hint" style="color:var(--blush);font-weight:700">📍 This is the present day</div>`:`<button class="btn sm ghost" id="dayMarkPresent" style="width:100%">📍 Mark this day as the present</button>`;
   if(!isP)$("#dayMarkPresent").onclick=()=>{A().present={...dt};save();render();renderDayPop();toast("Marked as the present 📍");};
-  const evs=eventsOn(dt);const bdays=birthdaysOn(dt);
+  const evs=eventsOn(dt,"day");const bdays=birthdaysOn(dt);
   let rows=bdays.map(bi=>`<div class="de-row ${bi.ghost?"ghost":""}" data-act="open-char" data-id="${bi.ch.id}"><div class="di" style="background:var(--blush-s)">🎂</div><div>${esc(bi.ch.name)}${bi.born?" is born!":bi.age!=null?" turns "+bi.age:"'s birthday"}</div></div>`).join("");
   rows+=deathsOn(dt).map(ch=>`<div class="de-row" data-act="open-char" data-id="${ch.id}"><div class="di" style="background:var(--panel-sunk)">🕯️</div><div>${esc(ch.name)} died</div></div>`).join("");
   rows+=evs.map(ev=>{const p=pal(ev.color);const t=eventTime(ev);return `<div class="de-row" data-ev="${ev.id}"><div class="di" style="background:${p.s}">${ev.icon||"✦"}</div><div style="flex:1;min-width:0"><div style="font-weight:700">${esc(ev.title)}</div><div style="font-size:11px;color:var(--ink-faint);font-weight:700">${t?fmtTime(t):"all-day"}${ev.cat?" · "+esc(ev.cat):""}</div></div></div>`;}).join("");
@@ -1316,7 +1346,7 @@ function renderDayPop(){const dt=dayPopDate;const isP=sameD(dt,A().present);
 $("#dayEvents").addEventListener("click",e=>{const r=e.target.closest("[data-ev]");if(r){closeOv("ovDay");openEventView(r.dataset.ev);return;}
   const ch=e.target.closest("[data-act='open-char']");if(ch){closeOv("ovDay");A().charView=ch.dataset.id;A().tab="characters";save();render();}});
 function quickAdd(){const t=$("#dayQuick").value.trim();if(!t)return;
-  A().events.push({id:uid(),title:t,cat:"",icon:"✦",color:randCol(),timeline:A().timelines[0].id,date:{...dayPopDate},time:null,end:null,endTime:null,chars:[],body:""});
+  A().events.push({id:uid(),title:t,cat:"",icon:"✦",color:randCol(),timeline:A().timelines[0].id,date:{...dayPopDate},time:null,end:null,endTime:null,chars:[],body:"",cal:{year:true,month:true,week:true,day:true},onTimeline:false});
   save();render();renderDayPop();toast("Added ✦");$("#dayQuick").focus();}
 $("#dayQuickAdd").onclick=quickAdd;
 $("#dayQuick").addEventListener("keydown",e=>{if(e.key==="Enter")quickAdd();});
@@ -1344,6 +1374,9 @@ $("#chSave").onclick=()=>{const ch=A().characters.find(x=>x.id===chEditId);if(!c
   save();closeOv("ovChar");render();toast("Saved ✓");};
 $("#chDelete").onclick=()=>{if(confirm("Delete this character?")){A().characters=A().characters.filter(x=>x.id!==chEditId);A().charView=null;save();closeOv("ovChar");render();}};
 
+function setCategory(){const ch=curChar();const ex=[...new Set(A().characters.map(c=>c.category).filter(Boolean))];
+  const v=prompt("Category / group for "+(ch.name||"this character")+(ex.length?"\n\nAlready used: "+ex.join(", "):""),ch.category||"");
+  if(v==null)return;ch.category=v.trim();save();render();toast(ch.category?'Added to "'+ch.category+'" 🏷':"Category cleared");}
 function addCharQuestion(){const label=prompt("New question label (just for this character):","");if(label==null)return;
   const ch=curChar();const id="x"+uid();ch.extraFields.push({id,label:label.trim()||"New question",type:"textarea",value:""});
   ch.fieldOrder=orderedQuestions(ch).map(q=>q.id);save();render();}
