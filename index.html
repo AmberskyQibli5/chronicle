@@ -303,8 +303,10 @@ h1,h2,h3,h4,.display{font-family:'Fredoka',sans-serif;font-weight:600;letter-spa
 .doc-hero .htext h2{font-size:clamp(26px,4vw,38px);font-weight:700;color:#fff;line-height:1.05;text-shadow:0 2px 10px rgba(0,0,0,.2);display:inline-block;max-width:100%;border-radius:8px;padding:2px 6px;margin:-2px -6px}
 .doc-hero .htext h2:focus{outline:none;background:rgba(255,255,255,.2)}
 .doc-hero .hsub{font-size:16px;font-weight:700;opacity:.95;margin-top:4px;color:#fff}
-.doc-cat{display:inline-flex;margin-top:9px;background:rgba(255,255,255,.28);color:#fff;font-family:'Fredoka';font-weight:600;font-size:12.5px;padding:4px 12px;border-radius:999px;cursor:pointer;transition:.13s}
-.doc-cat:hover{background:rgba(255,255,255,.45)}
+.doc-cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.doc-cat{display:inline-flex;background:rgba(255,255,255,.28);color:#fff;font-family:'Fredoka';font-weight:600;font-size:12.5px;padding:4px 12px;border-radius:999px;transition:.13s}
+.doc-cat.add{cursor:pointer;background:rgba(255,255,255,.16);border:1px dashed rgba(255,255,255,.6)}
+.doc-cat.add:hover{background:rgba(255,255,255,.4)}
 .doc-vitals{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .vital{background:rgba(255,255,255,.28);backdrop-filter:blur(4px);border-radius:13px;padding:8px 13px;color:#fff}
 .vital .vl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;opacity:.9}
@@ -428,6 +430,27 @@ input[type=color]{padding:3px;height:46px;cursor:pointer}
 .ev-chars{display:flex;gap:8px;flex-wrap:wrap}
 .ev-chartag{display:flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;border:2px solid var(--border);background:var(--panel-2);font-weight:700;font-size:13px;cursor:pointer}
 .ev-chartag .dot{width:10px;height:10px;border-radius:50%}
+.sc-scroll{overflow-x:auto;border:2px solid var(--border);border-radius:16px;background:var(--panel);box-shadow:var(--shadow)}
+.sc-grid{display:grid;min-width:max-content}
+.sc-cell{border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:8px 10px;min-height:46px;font-weight:600;font-size:13.5px}
+.sc-corner{background:var(--panel-2);border-bottom:2px solid var(--border-strong);border-right:2px solid var(--border-strong)}
+.sc-colh{background:var(--panel-2);border-bottom:2px solid var(--border-strong);display:flex;align-items:center;justify-content:center;gap:6px;font-family:'Fredoka';font-weight:600;position:relative;text-align:center}
+.sc-rowh{background:var(--panel-2);border-right:2px solid var(--border-strong);display:flex;align-items:center;gap:6px;font-family:'Fredoka';font-weight:600}
+.sc-name{outline:none;border-radius:5px;padding:1px 3px}
+.sc-name:focus{background:var(--lav-s);box-shadow:0 0 0 2px var(--lav)}
+.sc-body{cursor:text;outline:none;white-space:pre-wrap}
+.sc-body:hover{background:var(--panel-sunk)}
+.sc-body:focus{background:var(--lav-s);box-shadow:0 0 0 2px var(--lav) inset}
+.sc-x{cursor:pointer;color:var(--ink-faint);font-size:11px;opacity:0;transition:.12s}
+.sc-colh:hover .sc-x,.sc-rowh:hover .sc-x{opacity:.7}
+.sc-addc,.sc-spacer{background:var(--panel-2);border-bottom:2px solid var(--border-strong)}
+.sc-addc{cursor:pointer;display:grid;place-items:center;font-size:18px;color:var(--lav);border-bottom:2px solid var(--border-strong)}
+.sc-addc:hover{background:var(--lav-s)}
+.sc-spacer{border-bottom:1px solid var(--border)}
+.ac-pop{position:fixed;z-index:120;background:var(--panel);border:2px solid var(--border-strong);border-radius:12px;box-shadow:var(--shadow-lift);max-height:210px;overflow:auto;display:none;min-width:150px}
+.ac-head{font-size:10.5px;font-weight:800;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.4px;padding:7px 12px 3px}
+.ac-item{padding:8px 12px;font-weight:600;font-size:13.5px;cursor:pointer}
+.ac-item:hover{background:var(--lav-s)}
 .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel);border:2px solid var(--border-strong);color:var(--ink);padding:13px 22px;border-radius:16px;box-shadow:var(--shadow-lift);font-family:'Fredoka';font-weight:600;font-size:14px;opacity:0;transition:.3s;z-index:90;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .footer{text-align:center;color:var(--ink-faint);font-size:12.5px;font-weight:600;margin-top:44px;line-height:1.7}
@@ -472,7 +495,7 @@ input[type=color]{padding:3px;height:46px;cursor:pointer}
       <div class="field"><label>Colour</label><div class="swatches" id="eSwatch"></div></div>
       <div class="field"><label>Category</label><input id="eCat" placeholder="Festival, Battle…" /></div>
     </div>
-    <div class="field"><label>Timeline (for the Year view)</label><select id="eTimeline"></select></div>
+    <div class="field"><label>Sequence (its track in the Year view)</label><select id="eTimeline"></select></div>
     <div class="field"><label>Show this event in</label><div class="multiselect" id="eScope">
       <span class="mstag" data-view="year"><span class="dot" style="background:var(--butter)"></span>Year</span>
       <span class="mstag" data-view="month"><span class="dot" style="background:var(--mint)"></span>Month</span>
@@ -517,7 +540,7 @@ input[type=color]{padding:3px;height:46px;cursor:pointer}
   <div class="mhead"><h3 id="chTitle">🧝 Character details</h3><button class="btn icon sm ghost" data-close="ovChar">✕</button></div>
   <div class="mbody">
     <div class="field"><label>Name</label><input id="cName" placeholder="e.g. Seraphina Nightbloom" /></div>
-    <div class="field"><label>Category / group (optional)</label><input id="cCategory" list="catList" placeholder="e.g. Villains · The Voss family · Gods…" /><datalist id="catList"></datalist></div>
+    <div class="field"><label>Categories (comma-separated)</label><input id="cCategory" list="catList" placeholder="e.g. Main Character, School, Family…" /><datalist id="catList"></datalist></div>
     <div class="field"><label>Portrait — type an emoji, or upload a photo</label>
       <div class="avatar-picker">
         <div class="apbox" id="cBox"><input id="cEmojiInput" maxlength="6" placeholder="🧝" /><img id="cBoxImg" style="display:none" /></div>
@@ -551,6 +574,8 @@ input[type=color]{padding:3px;height:46px;cursor:pointer}
       <div class="field"><label>What is a "month" called?</label><input id="calMonthName" placeholder="Month, Moon…" /></div></div>
     <div class="row2"><div class="field"><label>Era suffix (optional)</label><input id="calEra" placeholder="AE…" /></div>
       <div class="field"><label>What is a "season" called?</label><input id="calSeasonTerm" placeholder="Season, Tide…" /></div></div>
+    <div class="field"><label>How are ages counted?</label>
+      <div class="row2"><select id="calAgeMode"><option value="years">In years (default)</option><option value="months">In months</option><option value="seasons">In a chosen season (e.g. “winters”)</option><option value="everyN">One age-up every N years</option></select><div id="calAgeExtra"></div></div></div>
     <div class="field"><label>Weekday names (comma-separated — sets how many days a week has)</label><input id="calWeekdays" placeholder="Sunday, Monday, …" /></div>
     <div class="field"><label style="display:flex;justify-content:space-between;align-items:center"><span id="monthsLabel">Months &amp; their lengths</span><button class="btn sm ghost" id="addMonthBtn">➕ Add</button></label>
       <div id="monthRows" style="display:flex;flex-direction:column;gap:8px"></div></div>
@@ -581,9 +606,10 @@ input[type=color]{padding:3px;height:46px;cursor:pointer}
 
 <!-- TIMELINE EDITOR -->
 <div class="overlay" id="ovTl"><div class="modal slim">
-  <div class="mhead"><h3 id="tlTitle">🧵 New timeline</h3><button class="btn icon sm ghost" data-close="ovTl">✕</button></div>
+  <div class="mhead"><h3 id="tlTitle">🧵 New sequence</h3><button class="btn icon sm ghost" data-close="ovTl">✕</button></div>
   <div class="mbody">
     <div class="field"><label>Name</label><input id="tlName" placeholder="e.g. Seraphina's arc, The Long War…" /></div>
+    <div class="field"><label>Show this sequence in</label><div class="multiselect"><span class="mstag" id="tlInYear"><span class="dot" style="background:var(--butter)"></span>📅 Year section</span><span class="mstag" id="tlInTl"><span class="dot" style="background:var(--grape)"></span>📜 Timeline tab</span></div></div>
     <div class="field"><label>Emoji &amp; colour</label>
       <div class="avatar-picker">
         <div class="apbox" style="width:60px;height:60px"><input id="tlEmoji" maxlength="6" placeholder="🧵" style="font-size:30px" /></div>
@@ -593,22 +619,24 @@ input[type=color]{padding:3px;height:46px;cursor:pointer}
       <div class="field"><label id="tlStartLbl">Starts in year</label><input id="tlStart" type="number" placeholder="e.g. 1042" /></div>
       <div class="field"><label id="tlEndLbl">Ends in year (optional)</label><input id="tlEnd" type="number" placeholder="blank = ongoing" /></div>
     </div>
-    <div class="hint">The timeline only appears in the Year view for years inside this range — so a finished storyline won't clutter later years. Leave the start blank to always show it.</div>
+    <div class="hint">In the Year section a sequence only appears for years inside this range — so a finished storyline won't clutter later years. Leave the start blank to always show it.</div>
   </div>
-  <div class="mfoot"><button class="btn ghost" id="tlDelete" style="margin-right:auto;display:none">🗑 Delete timeline</button>
+  <div class="mfoot"><button class="btn ghost" id="tlDelete" style="margin-right:auto;display:none">🗑 Delete sequence</button>
     <button class="btn ghost" data-close="ovTl">Cancel</button><button class="btn sky" id="tlSave">Save</button></div>
 </div></div>
 
 <input type="file" id="fileInput" accept="application/json,.json" style="display:none" />
 <input type="file" id="imgInput" accept="image/*" style="display:none" />
+<div id="acPop" class="ac-pop"></div>
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
-const VERSION="1.8";
+const VERSION="1.9";
 const LS="chronicle.v2";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const uid=()=>Math.random().toString(36).slice(2,9);
+const nowStamp=()=>{try{return Date.now();}catch(e){return 0;}};
 const esc=s=>(s==null?"":String(s)).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const stripHtml=h=>{const d=document.createElement("div");d.innerHTML=h||"";return (d.textContent||"").trim();};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -628,17 +656,17 @@ const DEFAULT_FIELDS=()=>[
  {id:"appearance",label:"Appearance",type:"textarea"},{id:"personality",label:"Personality",type:"textarea"},
 ];
 const GREG=[["January",31],["February",28],["March",31],["April",30],["May",31],["June",30],["July",31],["August",31],["September",30],["October",31],["November",30],["December",31]];
-function defaultCalendar(){return{yearName:"Year",monthName:"Month",era:"",seasonTerm:"Season",
+function defaultCalendar(){return{yearName:"Year",monthName:"Month",era:"",seasonTerm:"Season",ageMode:"years",ageN:2,ageSeason:null,
   weekdays:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
   months:GREG.map(([name,days])=>({name,days})),startYear:1,
   seasons:[{name:"Winter",color:"#8ecbff",months:[11,0,1]},{name:"Spring",color:"#6fd9b8",months:[2,3,4]},{name:"Summer",color:"#ffce5c",months:[5,6,7]},{name:"Autumn",color:"#ffae86",months:[8,9,10]}]};}
 function newUniverse(name,tag,emoji,color,image){const cal=defaultCalendar();
   return{id:uid(),name,tag:tag||"",emoji:emoji||"🌍",image:image||null,color:color||PALETTE[1].c,
     calendar:cal,fields:DEFAULT_FIELDS(),characters:[],events:[],monthNotes:{},
-    timelines:[{id:uid(),name:"Main timeline",emoji:"🧵",color:PALETTE[1].c,startYear:null,endYear:null}],
-    customOrders:[],charSort:"eldest",tlSel:null,
-    present:{y:cal.startYear,m:0,d:1},cursor:{y:cal.startYear,m:0,d:1},mode:"month",tab:"calendar",charView:null};}
-function newCharacter(name){return{id:uid(),name:name||"",color:randCol(),emoji:"",avatar:null,birthday:null,death:null,category:"",
+    timelines:[{id:uid(),name:"Main sequence",emoji:"🧵",color:PALETTE[1].c,startYear:null,endYear:null,inYear:true,inTimeline:true}],
+    schedules:[],activeSchedule:null,customOrders:[],charSort:"eldest",tlSel:null,tlSeqFilter:null,created:nowStamp(),
+    present:{y:cal.startYear,m:0,d:1},cursor:{y:cal.startYear,m:0,d:1},mode:"month",tab:"calendar",charView:null,worldPanel:"main"};}
+function newCharacter(name){return{id:uid(),name:name||"",color:randCol(),emoji:"",avatar:null,birthday:null,death:null,categories:[],
   values:{},extraFields:[],hiddenFields:[],fieldOrder:[],gallery:[],noteFolders:[{id:uid(),name:"General",notes:[]}],activeFolder:null};}
 
 let state={universes:[],activeId:null,theme:"light"};
@@ -649,8 +677,11 @@ async function writeFile(){try{const w=await fileHandle.createWritable();await w
 function load(){try{const r=localStorage.getItem(LS);if(r){Object.assign(state,JSON.parse(r));return true;}}catch(e){}return false;}
 function migrate(){(state.universes||[]).forEach(u=>{const c=u.calendar;
   if(!c.monthName)c.monthName="Month";if(u.image===undefined)u.image=null;if(u.charView===undefined)u.charView=null;
-  if(!u.timelines||!u.timelines.length)u.timelines=[{id:uid(),name:"Main timeline",emoji:"🧵",color:PALETTE[1].c,startYear:null,endYear:null}];
-  u.timelines.forEach(t=>{if(t.emoji===undefined)t.emoji="🧵";if(t.startYear===undefined)t.startYear=null;if(t.endYear===undefined)t.endYear=null;});
+  if(!c.ageMode)c.ageMode="years";if(c.ageN===undefined)c.ageN=2;if(c.ageSeason===undefined)c.ageSeason=null;
+  if(!u.timelines||!u.timelines.length)u.timelines=[{id:uid(),name:"Main sequence",emoji:"🧵",color:PALETTE[1].c,startYear:null,endYear:null,inYear:true,inTimeline:true}];
+  u.timelines.forEach(t=>{if(t.emoji===undefined)t.emoji="🧵";if(t.startYear===undefined)t.startYear=null;if(t.endYear===undefined)t.endYear=null;if(t.inYear===undefined)t.inYear=true;if(t.inTimeline===undefined)t.inTimeline=true;});
+  if(!u.schedules)u.schedules=[];if(u.activeSchedule===undefined)u.activeSchedule=null;if(u.worldPanel===undefined)u.worldPanel="main";
+  if(u.created===undefined)u.created=nowStamp();if(u.tlSeqFilter===undefined)u.tlSeqFilter=null;
   if(!u.customOrders)u.customOrders=[];if(!u.charSort)u.charSort="eldest";if(u.tlSel===undefined)u.tlSel=null;if(u.tlRange===undefined)u.tlRange=null;
   const defTl=u.timelines[0].id;
   (u.events||[]).forEach(ev=>{if(ev.time===undefined)ev.time=null;if(ev.end===undefined)ev.end=null;if(ev.endTime===undefined)ev.endTime=null;if(!ev.timeline)ev.timeline=defTl;
@@ -658,7 +689,8 @@ function migrate(){(state.universes||[]).forEach(u=>{const c=u.calendar;
     if(!ev.cal){const on=ev.inCalendar!==false;ev.cal={year:on,month:on,week:on,day:on};}});
   (u.characters||[]).forEach(ch=>{if(ch.avatar===undefined)ch.avatar=null;if(!ch.gallery)ch.gallery=[];
     if(ch.death===undefined)ch.death=null;if(!ch.extraFields)ch.extraFields=[];if(!ch.values)ch.values={};
-    if(!ch.hiddenFields)ch.hiddenFields=[];if(!ch.fieldOrder)ch.fieldOrder=[];if(ch.category===undefined)ch.category="";
+    if(!ch.hiddenFields)ch.hiddenFields=[];if(!ch.fieldOrder)ch.fieldOrder=[];
+    if(!ch.categories)ch.categories=ch.category?[ch.category]:[];
     if(!ch.noteFolders)ch.noteFolders=[{id:uid(),name:"General",notes:[]}];if(ch.activeFolder===undefined)ch.activeFolder=null;});});}
 const A=()=>state.universes.find(u=>u.id===state.activeId);
 
@@ -682,6 +714,14 @@ function seasonOf(m){return CAL().seasons.find(s=>s.months.includes(m));}
 function ageAt(birth,at){if(!birth||birth.d==null)return null;const bA=toAbs(birth),aA=toAbs(at);
   if(aA<bA)return{born:false,days:bA-aA};let y=at.y-birth.y;if(at.m<birth.m||(at.m===birth.m&&at.d<birth.d))y--;
   return{born:true,y,totalDays:aA-bA};}
+function monthsBetween(birth,at){const nM=CAL().months.length;let m=(at.y-birth.y)*nM+(at.m-birth.m);if(at.d<birth.d)m--;return Math.max(0,m);}
+function seasonsSince(birth,at,sM){let n=0;const bA=toAbs(birth),aA=toAbs(at);for(let y=birth.y;y<=at.y;y++){const a=toAbs({y,m:sM,d:1});if(a>bA&&a<=aA)n++;}return n;}
+function ageLabel(birth,at){const a=ageAt(birth,at);if(!a)return null;if(!a.born)return{born:false,n:"—",unit:"unborn",str:"not born"};
+  const c=CAL(),mode=c.ageMode||"years";
+  if(mode==="months"){const m=monthsBetween(birth,at);return{born:true,n:m,unit:m===1?"month":"months",str:m+(m===1?" month":" months")};}
+  if(mode==="seasons"){const sea=(c.seasons||[]).find(s=>s.name===c.ageSeason)||(c.seasons||[])[0];const sM=sea?Math.min(...sea.months):0;const nm=sea?sea.name:"season";const n=seasonsSince(birth,at,sM);return{born:true,n,unit:nm+(n===1?"":"s"),str:n+" "+nm+(n===1?"":"s")};}
+  if(mode==="everyN"){const N=Math.max(1,c.ageN||2);const n=Math.floor(a.y/N);return{born:true,n,unit:yearWord(n),str:n+" "+yearWord(n)+" (1 per "+N+")"};}
+  return{born:true,n:a.y,unit:yearWord(a.y),str:a.y+" "+yearWord(a.y)};}
 function hourLabel(h){return h===0?"12 am":h<12?h+" am":h===12?"12 pm":(h-12)+" pm";}
 function eventTime(ev){return ev.time&&ev.time.h!=null?ev.time:null;}
 function fmtTime(t){const ap=t.h<12?"am":"pm";const h12=t.h%12===0?12:t.h%12;return t.min?`${h12}:${String(t.min).padStart(2,"0")} ${ap}`:`${h12} ${ap}`;}
@@ -702,21 +742,28 @@ function renderChrome(){$("#ver").textContent="v"+VERSION;
 
 function uniAvatarHTML(u,size){if(u.image)return `<img src="${u.image}" style="width:${size}px;height:${size}px;border-radius:16px;object-fit:cover" />`;return `<span style="font-size:${Math.round(size*0.5)}px">${u.emoji}</span>`;}
 
+let uniQuery="";
 function homeHTML(){
-  const cards=state.universes.map(u=>{const p=pal(u.color);
+  const cardOfU=u=>{const p=pal(u.color);
     const face=u.image?`<img class="cimg" src="${u.image}" />`:`<div class="emoji">${u.emoji}</div>`;
     return `<div class="uni-card" data-act="open-universe" data-id="${u.id}" style="background:linear-gradient(150deg,${p.s},${p.c}55)">
-      <button class="edit" data-act="edit-universe" data-id="${u.id}">✎</button>${face}
+      <button class="edit" data-act="edit-universe" data-id="${u.id}" title="Edit world">✎</button>${face}
       <h3>${esc(u.name)}</h3><div class="tag">${esc(u.tag||"")}</div>
       <div class="counts"><span class="pill">🧝 ${u.characters.length}</span><span class="pill">✦ ${u.events.length}</span><span class="pill">🗓️ ${u.calendar.months.length} ${esc(u.calendar.monthName.toLowerCase())}s</span></div>
-      ${u.image?"":`<div class="deco">${u.emoji}</div>`}</div>`;}).join("");
+      ${u.image?"":`<div class="deco">${u.emoji}</div>`}</div>`;};
+  const q=uniQuery.trim().toLowerCase();
+  const sorted=[...state.universes].sort((a,b)=>(b.created||0)-(a.created||0));
+  const list=q?sorted.filter(u=>(u.name||"").toLowerCase().includes(q)||(u.tag||"").toLowerCase().includes(q)):sorted;
+  const cards=list.map(cardOfU).join("");
   const create=`<div class="create-card" data-act="new-universe"><div class="plus">+</div>Create a universe</div>`;
   if(!state.universes.length)return `<div class="hero"><div class="kicker">✦ WELCOME, WORLDBUILDER ✦</div>
       <h2>Every great story<br/>begins with a world.</h2>
       <p>Create a universe, give it its own calendar — your months, your seasons, your years — then fill it with events and the characters who live them.</p></div>
     <div class="uni-grid" style="margin-top:26px">${create}
       <div class="create-card" data-act="sample" style="border-style:solid;border-color:var(--border)"><div class="plus" style="background:linear-gradient(135deg,var(--mint),var(--sky))">✨</div>Try a sample world</div></div>`;
-  return `<div class="hero" style="padding-bottom:0"><div class="kicker">✦ YOUR MULTIVERSE ✦</div><h2>${state.universes.length} world${state.universes.length>1?"s":""} and counting</h2></div><div class="uni-grid">${cards}${create}</div>`;
+  const search=state.universes.length>2?`<div style="margin-top:16px"><input id="uniSearch" class="csearch" style="min-width:240px;text-align:center" placeholder="🔎 Search worlds by name…" value="${esc(uniQuery)}" /></div>`:"";
+  const grid=q?(cards||`<div class="hint" style="grid-column:1/-1;text-align:center">No worlds match “${esc(uniQuery)}”.</div>`):create+cards;
+  return `<div class="hero" style="padding-bottom:0"><div class="kicker">✦ YOUR MULTIVERSE ✦</div><h2>${state.universes.length} world${state.universes.length>1?"s":""} and counting</h2>${search}</div><div class="uni-grid">${grid}</div>`;
 }
 
 function universeHTML(){const u=A();const p=pal(u.color);const tab=u.tab||"calendar";
@@ -744,7 +791,7 @@ function calendarHTML(){const u=A();const mode=u.mode||"month";clampCursor();con
     <div class="navpair"><button class="btn icon sm" data-act="cal-prev">◀</button><button class="btn sm" data-act="cal-today">📍 Present</button><button class="btn icon sm" data-act="cal-next">▶</button></div>
     <div class="yearjump"><span class="yl">${esc(CAL().yearName)}</span><input id="yearJump" type="number" value="${c.y}" /></div>
     <div class="spacer"></div>
-    ${mode==="year"?`<button class="btn sm sky" data-act="add-timeline">➕ Timeline</button>`:""}
+    ${mode==="year"?`<button class="btn sm sky" data-act="add-timeline">➕ Sequence</button>`:""}
     <button class="btn sm mint" data-act="new-event">➕ Event</button></div>`;
   const head=`<div class="cal-top">${controls}<div class="cal-title">${esc(title)}<small>${esc(sub)}</small></div></div>`;
   let view= mode==="year"?yearView(): mode==="month"?monthView(): mode==="week"?weekView():dayView();
@@ -769,8 +816,8 @@ function evChip(ev,big){const p=pal(ev.color);const t=eventTime(ev);const ts=t?`
 
 /* YEAR — grid: months (left) x timelines (columns); rows grow to fit */
 function yearView(){const u=A();const y=u.cursor.y;const months=CAL().months;
-  const tls=u.timelines.filter(t=>(t.startYear==null||y>=t.startYear)&&(t.endYear==null||y<=t.endYear));
-  if(!tls.length)return `<div class="card"><div class="empty"><div class="big">🧵</div><h3>No timelines run through ${esc(yearLabel(y))}</h3><p>Your timelines each cover a span of years. None are active this year — jump to another year, or add one with ➕ Timeline.</p><button class="btn sky" data-act="add-timeline">➕ Add a timeline</button></div></div>`;
+  const tls=u.timelines.filter(t=>t.inYear!==false&&(t.startYear==null||y>=t.startYear)&&(t.endYear==null||y<=t.endYear));
+  if(!tls.length)return `<div class="card"><div class="empty"><div class="big">🧵</div><h3>No sequences run through ${esc(yearLabel(y))}</h3><p>Your sequences each cover a span of years. None are active this year — jump to another year, or add one with ➕ Sequence.</p><button class="btn sky" data-act="add-timeline">➕ Add a sequence</button></div></div>`;
   const cols=`52px repeat(${tls.length},minmax(190px,1fr))`;
   let cells=`<div class="yg-corner"></div>`;
   tls.forEach(tl=>{cells+=`<div class="yg-head"><span class="lh-av" style="background:linear-gradient(140deg,${tl.color},${shade(tl.color,-25)})">${tl.emoji||"🧵"}</span><span class="hn" data-act="tl-edit" data-id="${tl.id}">${esc(tl.name)}</span><span class="tlx" data-act="tl-edit" data-id="${tl.id}">✎</span></div>`;});
@@ -781,7 +828,7 @@ function yearView(){const u=A();const y=u.cursor.y;const months=CAL().months;
         return `<div class="tl-ev" data-act="open-event" data-id="${ev.id}" style="background:${p.s};border-color:${p.c};color:${p.ink}">${span}${ev.icon||"✦"} ${esc(ev.title)}</div>`;}).join("");
       cells+=`<div class="yg-cell" data-act="tl-add" data-tl="${tl.id}" data-m="${m}">${blocks}</div>`;});});
   return `<div class="year-scroll"><div class="year-grid" style="grid-template-columns:${cols}">${cells}</div></div>
-    <div class="hint" style="margin-top:10px">Click any month cell to add an event to that timeline · click an event to read it · ➕ Timeline adds a new track.</div>`;}
+    <div class="hint" style="margin-top:10px">Click any month cell to add an event to that sequence · click an event to read it · ➕ Sequence adds a new track.</div>`;}
 
 const RB_PAD=0.06;const rbMap=f=>((RB_PAD+clamp(f,0,1)*(1-2*RB_PAD))*100).toFixed(2);
 function ribbonHTML(mode){const u=A();let items=[],ticks=[];
@@ -848,7 +895,9 @@ function miniMonthHTML(y,m,seld){const u=A();const w=weekLen();const mo=CAL().mo
     <div class="daynav"><button class="btn icon sm" data-act="cal-prev">‹</button><button class="btn sm today" data-act="cal-today">📍 Today</button><button class="btn icon sm" data-act="cal-next">›</button></div></div>`;}
 
 function dayEventListHTML(dt){const evs=eventsOn(dt,"day");const bdays=birthdaysOn(dt);const deaths=deathsOn(dt);
-  let list=bdays.map(bi=>{const ch=bi.ch;const meta=bi.born?"🎉 Born today!":bi.ghost&&bi.note==="not yet born"?"Not yet born · a ghostly foreshadowing":bi.ghost?(bi.age!=null?"Would have turned "+bi.age+" today":"Remembered"):bi.age!=null?"Turns "+bi.age+" today":"Birthday";return `<div class="eventrow ${bi.ghost?"ghost":""}" data-act="open-char" data-id="${ch.id}" style="border-color:var(--blush)"><div class="eico" style="background:var(--blush-s)">🎂</div><div><h4>${esc(ch.name)}'s birthday</h4><div class="emeta">${meta}</div></div></div>`;}).join("");
+  let list=bdays.map(bi=>{const ch=bi.ch;const al=ch.birthday.y!=null?ageLabel(ch.birthday,dt):null;const an=al&&al.born?al.n+" "+al.unit:"";
+    const meta=bi.born?"🎉 Born today!":bi.ghost&&bi.note==="not yet born"?"Not yet born · a ghostly foreshadowing":bi.ghost?(an?"Would have turned "+an:"Remembered"):an?"Turns "+an+" today":"Birthday";
+    return `<div class="eventrow ${bi.ghost?"ghost":""}" data-act="open-char" data-id="${ch.id}" style="border-color:var(--blush)"><div class="eico" style="background:var(--blush-s)">🎂</div><div><h4>${esc(ch.name)}'s birthday</h4><div class="emeta">${meta}</div></div></div>`;}).join("");
   list+=deaths.map(ch=>`<div class="eventrow" data-act="open-char" data-id="${ch.id}" style="border-color:var(--ink-faint)"><div class="eico" style="background:var(--panel-sunk)">🕯️</div><div><h4>${esc(ch.name)} passed away</h4><div class="emeta">In memoriam</div></div></div>`).join("");
   list+=evs.map(ev=>{const p=pal(ev.color);const snip=stripHtml(ev.body);const t=eventTime(ev);
     const chNames=(ev.chars||[]).map(id=>A().characters.find(c=>c.id===id)).filter(Boolean).map(c=>c.name);
@@ -892,6 +941,8 @@ function dayView(){const u=A();const dt=u.cursor;const HR=48;
 /* ---- CHARACTERS ---- */
 const SORT_LABELS=[["eldest","Eldest first"],["youngest","Youngest first"],["created","Recently added"],["created-old","Oldest added"],["az","A → Z"],["colour","By colour"],["events-most","Most events"],["events-least","Fewest events"]];
 function hexHue(hex){try{const n=parseInt(hex.slice(1),16);let r=((n>>16)&255)/255,g=((n>>8)&255)/255,b=(n&255)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360;}return h;}catch(e){return 0;}}
+function fieldVisible(ch,fid){return A().fields.some(f=>f.id===fid)&&!(ch.hiddenFields||[]).includes(fid);}
+function visVal(ch,fid){return fieldVisible(ch,fid)?((ch.values||{})[fid]||""):"";}
 function eventCount(ch){return A().events.filter(e=>(e.chars||[]).includes(ch.id)).length;}
 function birthAbs(ch){return ch.birthday&&ch.birthday.d!=null?toAbs(ch.birthday):null;}
 function sortChars(list){const u=A();const s=u.charSort;const a=[...list];
@@ -915,16 +966,17 @@ function charactersHTML(){const u=A();
     <div class="cal-title">Characters<small>Ages on the present day: ${esc(dt2str(u.present))}</small></div></div>`;
   if(!u.characters.length)return head+`<div class="card"><div class="empty"><div class="big">🧝‍♀️</div><h3>No characters yet</h3><p>Add the heroes, villains, and everyone in between. Give them birthdays and watch them age across your timeline.</p><button class="btn lav" data-act="new-character">➕ Add your first character</button></div></div>`;
   const cardOf=(ch)=>{const refD=(ch.death&&ch.death.d!=null&&toAbs(u.present)>toAbs(ch.death))?ch.death:u.present;
-    const age=ch.birthday&&ch.birthday.d!=null?ageAt(ch.birthday,refD):null;const dead=ch.death&&ch.death.d!=null&&toAbs(u.present)>=toAbs(ch.death);
-    let ageHtml="";if(age)ageHtml=age.born?`<div class="agechip"><b>${age.y}</b><span>${esc(yearWord(age.y))}${dead?" †":""}</span></div>`:`<div class="agechip"><b>—</b><span>unborn</span></div>`;
-    const snipSrc=ch.values.personality||ch.values.appearance||ch.values.powers||"";
-    const tags=[ch.values.species,ch.values.kingdom].filter(Boolean).slice(0,2).map(t=>`<span class="ptag">${esc(t)}</span>`).join("");
+    const al=ch.birthday&&ch.birthday.d!=null?ageLabel(ch.birthday,refD):null;const dead=ch.death&&ch.death.d!=null&&toAbs(u.present)>=toAbs(ch.death);
+    let ageHtml="";if(al)ageHtml=al.born?`<div class="agechip"><b>${al.n}</b><span>${esc(al.unit)}${dead?" †":""}</span></div>`:`<div class="agechip"><b>—</b><span>unborn</span></div>`;
+    const role=visVal(ch,"role");const snipSrc=visVal(ch,"personality")||visVal(ch,"appearance")||visVal(ch,"powers")||"";
+    const tags=[visVal(ch,"species"),visVal(ch,"kingdom")].filter(Boolean).slice(0,2).map(t=>`<span class="ptag">${esc(t)}</span>`).join("");
+    const catChips=(ch.categories||[]).map(ct=>`<span class="ptag cat">🏷 ${esc(ct)}</span>`).join("");
     return `<div class="pc" data-act="open-char" data-id="${ch.id}"><div class="accent" style="background:${ch.color}"></div>
       <div class="phead"><div class="pav" style="background:linear-gradient(140deg,${ch.color},${shade(ch.color,-22)})">${avatarInner(ch)}</div>
-        <div style="min-width:0"><h3>${esc(ch.name||"Unnamed")}</h3>${ch.values.role?`<div class="prole">${esc(ch.values.role)}</div>`:""}</div>${ageHtml}</div>
-      ${snipSrc?`<div class="psnip">${esc(snipSrc)}</div>`:""}${(ch.category||tags)?`<div class="ptags">${ch.category?`<span class="ptag cat">🏷 ${esc(ch.category)}</span>`:""}${tags}</div>`:""}</div>`;};
+        <div style="min-width:0"><h3>${esc(ch.name||"Unnamed")}</h3>${role?`<div class="prole">${esc(role)}</div>`:""}</div>${ageHtml}</div>
+      ${snipSrc?`<div class="psnip">${esc(snipSrc)}</div>`:""}${(catChips||tags)?`<div class="ptags">${catChips}${tags}</div>`:""}</div>`;};
   const sorted=sortChars(u.characters);const q=charQuery.trim().toLowerCase();let body;
-  if(q){const match=c=>((c.category||"").toLowerCase().includes(q)||(c.name||"").toLowerCase().includes(q));
+  if(q){const match=c=>((c.categories||[]).some(ct=>ct.toLowerCase().includes(q))||(c.name||"").toLowerCase().includes(q));
     const hits=sorted.filter(match),rest=sorted.filter(c=>!match(c));
     body=`<div class="char-grid">${hits.map(cardOf).join("")||`<div class="hint" style="grid-column:1/-1">No characters match “${esc(charQuery)}”.</div>`}</div>`+(rest.length?`<div class="char-divider"><span>Everyone else</span></div><div class="char-grid">${rest.map(cardOf).join("")}</div>`:"");
   }else body=`<div class="char-grid">${sorted.map(cardOf).join("")}</div>`;
@@ -948,18 +1000,18 @@ function completeReorder(){const u=A();const order=$$(".reorder-list .ro-item").
 
 function charDocHTML(ch){if(!ch)return charactersHTML();const u=A();
   const refD=(ch.death&&ch.death.d!=null&&toAbs(u.present)>toAbs(ch.death))?ch.death:u.present;
-  const age=ch.birthday&&ch.birthday.d!=null?ageAt(ch.birthday,refD):null;const dead=ch.death&&ch.death.d!=null;
+  const al=ch.birthday&&ch.birthday.d!=null?ageLabel(ch.birthday,refD):null;const dead=ch.death&&ch.death.d!=null;
   const vitals=[];
   if(ch.birthday&&ch.birthday.d!=null)vitals.push(`<div class="vital"><div class="vl">Born</div><div class="vv">${ch.birthday.d} ${esc(CAL().months[ch.birthday.m].name)}${ch.birthday.y!=null?", "+esc(yearLabel(ch.birthday.y)):""}</div></div>`);
   if(dead)vitals.push(`<div class="vital"><div class="vl">Died</div><div class="vv">${ch.death.d} ${esc(CAL().months[ch.death.m].name)}${ch.death.y!=null?", "+esc(yearLabel(ch.death.y)):""}</div></div>`);
-  if(age&&age.born)vitals.push(`<div class="vital"><div class="vl">${dead?"Age at death":"Age now"}</div><div class="vv">${age.y} ${esc(yearWord(age.y))}</div></div>`);
-  else if(age&&!age.born)vitals.push(`<div class="vital"><div class="vl">Status</div><div class="vv">Not yet born</div></div>`);
+  if(al&&al.born)vitals.push(`<div class="vital"><div class="vl">${dead?"Age at death":"Age now"}</div><div class="vv">${al.n} ${esc(al.unit)}</div></div>`);
+  else if(al&&!al.born)vitals.push(`<div class="vital"><div class="vl">Status</div><div class="vv">Not yet born</div></div>`);
   const qList=orderedQuestions(ch);
   const qsHtml=qList.map(q=>qaRow(ch,q)).join("");
   // life events (item 2)
   const lifeEvents=A().events.filter(e=>(e.chars||[]).includes(ch.id)).sort((a,b)=>toAbs(a.date)-toAbs(b.date));
-  const lifeHtml=lifeEvents.length?lifeEvents.map(e=>{const p=pal(e.color);const ag=ageAt(ch.birthday,e.date);
-    const agStr=!ch.birthday||ch.birthday.d==null?"":ag?(ag.born?`aged ${ag.y}`:`before they were born`):"";
+  const lifeHtml=lifeEvents.length?lifeEvents.map(e=>{const p=pal(e.color);const ag=ch.birthday&&ch.birthday.d!=null?ageLabel(ch.birthday,e.date):null;
+    const agStr=!ag?"":ag.born?`aged ${ag.n} ${ag.unit}`:`before they were born`;
     return `<div class="eventrow" data-act="open-event" data-id="${e.id}" style="border-color:${p.c}66"><div class="eico" style="background:${p.s}">${e.icon||"✦"}</div><div style="flex:1;min-width:0"><h4>${esc(e.title)}</h4><div class="emeta">${esc(dtShort(e.date))}${agStr?" · "+agStr:""}${eventTime(e)?" · "+fmtTime(eventTime(e)):""}</div></div></div>`;}).join(""):`<div class="hint">Not tagged in any events yet. Add ${esc((ch.name||"them").split(" ")[0])} to an event's “characters involved”.</div>`;
   const gcells=ch.gallery.map(g=>`<div class="gcell" data-act="open-image" data-gid="${g.id}"><img src="${g.src}" />${g.caption?`<div class="cap">${esc(g.caption)}</div>`:""}</div>`).join("");
   const folders=ch.noteFolders;let active=folders.find(f=>f.id===ch.activeFolder)||folders[0];if(active&&ch.activeFolder!==active.id)ch.activeFolder=active.id;
@@ -974,7 +1026,7 @@ function charDocHTML(ch){if(!ch)return charactersHTML();const u=A();
         <div class="doc-av" data-act="edit-meta" style="background:linear-gradient(140deg,${shade(ch.color,20)},${shade(ch.color,-30)})">${avatarInner(ch)}<div class="camera">📷</div></div>
         <div class="htext"><h2 class="editable-name" contenteditable="true" data-edit="name" data-cid="${ch.id}" spellcheck="false">${esc(ch.name||"")}</h2>
           <div class="hsub">${esc(ch.values.role||ch.values.species||"Character")}${dead?" · 🕯️ deceased":""}</div>
-          <div class="doc-cat" data-act="set-category">${ch.category?"🏷 "+esc(ch.category):"🏷 ＋ Add a category"}</div>
+          <div class="doc-cats">${(ch.categories||[]).map(ct=>`<span class="doc-cat">🏷 ${esc(ct)}</span>`).join("")}<span class="doc-cat add" data-act="set-category">✎ ${(ch.categories&&ch.categories.length)?"Edit":"＋ Add categories"}</span></div>
           <div class="doc-vitals">${vitals.join("")||'<div class="vital"><div class="vl">Tip</div><div class="vv">Add a birthday in “Edit details”</div></div>'}</div>
         </div></div></div>
     <div class="doc-sec"><div class="sec-h">📋 Profile <div class="spacer"></div><button class="btn sm ghost" data-act="edit-fields">⚙️ Shared questions</button></div>
@@ -1004,6 +1056,7 @@ function qaRow(ch,q){const v=q.kind==="personal"?((ch.extraFields.find(f=>f.id==
 function dtShort(d){return `${d.d} ${CAL().months[d.m].name}${d.y!=null?", "+yearLabel(d.y):""}`;}
 
 function worldHTML(){const u=A();const c=CAL();
+  if(u.worldPanel==="schedule")return scheduleHTML();
   return `<div class="cal-top"><div class="cal-title">World settings<small>${esc(u.name)}</small></div></div>
   <div class="char-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
     <div class="pc" data-act="open-cal"><div class="accent" style="background:var(--sky)"></div>
@@ -1012,29 +1065,59 @@ function worldHTML(){const u=A();const c=CAL();
     <div class="pc" data-act="edit-fields"><div class="accent" style="background:var(--mint)"></div>
       <div class="phead"><div class="pav" style="background:linear-gradient(140deg,var(--mint),var(--butter))">⚙️</div><div><h3>Character Questions</h3><div class="prole">Tap to customise</div></div></div>
       <div class="psnip">${u.fields.length} shared questions:<br>Name · Birthday · ${u.fields.map(f=>esc(f.label)).join(" · ")}</div></div>
+    <div class="pc" data-act="open-schedule"><div class="accent" style="background:var(--peach)"></div>
+      <div class="phead"><div class="pav" style="background:linear-gradient(140deg,var(--peach),var(--coral))">🗓️</div><div><h3>Schedules</h3><div class="prole">Tap to open</div></div></div>
+      <div class="psnip">${u.schedules.length} schedule${u.schedules.length===1?"":"s"}${u.schedules.length?":<br>"+u.schedules.map(s=>esc(s.name)).join(" · "):"<br>Timetables, routines, recurring weeks — a school week, a work roster, a daily routine."}</div></div>
     <div class="pc" data-act="edit-universe" data-id="${u.id}"><div class="accent" style="background:var(--blush)"></div>
       <div class="phead"><div class="pav" style="background:linear-gradient(140deg,var(--blush),var(--grape));overflow:hidden">${uniAvatarHTML(u,56)}</div><div><h3>Identity</h3><div class="prole">Name, emblem &amp; colour</div></div></div>
       <div class="psnip"><b>${esc(u.name)}</b>${u.tag?"<br>"+esc(u.tag):""}</div></div>
   </div>`;}
+function scheduleHTML(){const u=A();
+  const tabs=u.schedules.map(s=>`<div class="ftab ${u.activeSchedule===s.id?"on":""}" data-act="sched-select" data-id="${s.id}">🗓️ ${esc(s.name)}${u.activeSchedule===s.id?` <span class="qdel" data-act="sched-rename" data-id="${s.id}">✎</span> <span class="qdel" data-act="sched-del" data-id="${s.id}">✕</span>`:""}</div>`).join("")+`<div class="ftab add" data-act="sched-new">➕ New schedule</div>`;
+  let s=u.schedules.find(x=>x.id===u.activeSchedule)||u.schedules[0];if(s)u.activeSchedule=s.id;
+  let grid;
+  if(!s){grid=`<div class="card"><div class="empty" style="padding:50px 20px"><div class="big">🗓️</div><h3>No schedules yet</h3><p>Build a school timetable, a work roster, or a character's daily routine as an editable grid.</p><button class="btn" style="background:var(--peach);border-color:var(--peach);color:#8a3d15" data-act="sched-new">➕ New schedule</button></div></div>`;}
+  else{const head=`<div class="sc-cell sc-corner"></div>`+s.columns.map((c,ci)=>`<div class="sc-cell sc-colh"><span class="sc-name" contenteditable="true" data-sccol="${ci}" spellcheck="false">${esc(c)}</span>${s.columns.length>1?`<span class="sc-x" data-act="sched-delcol" data-i="${ci}">✕</span>`:""}</div>`).join("")+`<div class="sc-cell sc-addc" data-act="sched-addcol" title="Add column">＋</div>`;
+    let body="";s.rows.forEach((r,ri)=>{body+=`<div class="sc-cell sc-rowh"><span class="sc-name" contenteditable="true" data-scrow="${ri}" spellcheck="false">${esc(r)}</span>${s.rows.length>1?`<span class="sc-x" data-act="sched-delrow" data-i="${ri}">✕</span>`:""}</div>`+s.columns.map((c,ci)=>`<div class="sc-cell sc-body" contenteditable="true" data-sccell="${ci}|${ri}" spellcheck="false">${esc(s.cells[ci+"|"+ri]||"")}</div>`).join("")+`<div class="sc-cell sc-spacer"></div>`;});
+    grid=`<div class="sc-scroll"><div class="sc-grid" style="grid-template-columns:130px repeat(${s.columns.length},minmax(112px,1fr)) 44px">${head}${body}</div></div><button class="btn sm ghost" data-act="sched-addrow" style="margin-top:12px">➕ Add row</button><div class="hint" style="margin-top:8px">Click any cell to type · rename column/row headers by clicking them · ✕ removes a column or row.</div>`;}
+  return `<div class="cal-top"><div class="cal-controls"><button class="btn sm ghost" data-act="world-main">← World</button><div class="spacer"></div><button class="btn sm" style="background:var(--peach);border-color:var(--peach);color:#8a3d15" data-act="sched-new">➕ New schedule</button></div>
+    <div class="cal-title">🗓️ Schedules<small>Weekly timetables, daily routines &amp; recurring plans</small></div></div>
+    <div class="folder-tabs">${tabs}</div>${grid}`;}
+function schedPreset(kind,name){const id=uid();
+  if(kind==="daily")return{id,name,columns:["Schedule"],rows:["Morning","Midday","Afternoon","Evening","Night"],cells:{}};
+  if(kind==="blank")return{id,name,columns:["Column 1","Column 2"],rows:["Row 1","Row 2","Row 3"],cells:{}};
+  return{id,name,columns:[...CAL().weekdays],rows:["Period 1","Period 2","Break","Period 3","Period 4"],cells:{}};}
+function schedNew(){const name=prompt("Name this schedule (e.g. Seraphina's school week):","");if(name==null)return;
+  let kind=prompt("Layout — type: weekly, daily, or blank","weekly");if(kind==null)return;kind=(kind||"").trim().toLowerCase();
+  const s=schedPreset(kind==="daily"?"daily":kind==="blank"?"blank":"weekly",name.trim()||"Schedule");
+  A().schedules.push(s);A().activeSchedule=s.id;save();render();toast("Schedule created 🗓️");}
+function curSched(){return A().schedules.find(x=>x.id===A().activeSchedule);}
+function schedShiftCells(s,axis,idx){const nc={};Object.keys(s.cells).forEach(k=>{const[ci,ri]=k.split("|").map(Number);let c=ci,r=ri;
+  if(axis==="col"){if(ci===idx)return;if(ci>idx)c=ci-1;}else{if(ri===idx)return;if(ri>idx)r=ri-1;}nc[c+"|"+r]=s.cells[k];});s.cells=nc;}
 
 const TL_MONTH_H=46;
 function tlTop(dt){const u=A();const nM=CAL().months.length;return ((dt.y-u.tlRange.startY)*nM+dt.m+(dt.d-1)/CAL().months[dt.m].days)*TL_MONTH_H;}
 function timelineTabHTML(){const u=A();
-  const board=u.events.filter(e=>e.onTimeline).sort((a,b)=>toAbs(a.date)-toAbs(b.date));
-  const off=u.events.filter(e=>!e.onTimeline).sort((a,b)=>toAbs(a.date)-toAbs(b.date));
+  const seqEligible=e=>{const s=tlOf(e.timeline);return s&&s.inTimeline!==false;};
+  const seqMatch=e=>seqEligible(e)&&(!u.tlSeqFilter||e.timeline===u.tlSeqFilter);
+  const board=u.events.filter(e=>e.onTimeline&&seqMatch(e)).sort((a,b)=>toAbs(a.date)-toAbs(b.date));
+  const off=u.events.filter(e=>!e.onTimeline&&seqMatch(e)).sort((a,b)=>toAbs(a.date)-toAbs(b.date));
+  const seqOpts=u.timelines.filter(t=>t.inTimeline!==false);
+  const seqSel=`<select id="tlSeqFilter" style="width:100%;margin-bottom:12px"><option value="">All sequences</option>${seqOpts.map(t=>`<option value="${t.id}" ${u.tlSeqFilter===t.id?"selected":""}>${t.emoji||"🧵"} ${esc(t.name)}</option>`).join("")}</select>`;
   const pickRow=(e,onT)=>{const p=pal(e.color);return `<div class="tb-pick ${onT?"on":""} ${u.tlSel===e.id?"cur":""}" data-act="${onT?"tb-goto":"tb-toggle"}" data-id="${e.id}"><div class="tb-pi" style="background:${p.s}">${e.icon||"✦"}</div><div style="flex:1;min-width:0"><div class="tb-pt">${esc(e.title)}</div><div class="tb-pd">${esc(dtShort(e.date))}${!inAnyCal(e)?" · timeline-only":""}</div></div><button class="btn icon sm ghost" data-act="tb-toggle" data-id="${e.id}" title="${onT?"Remove from timeline":"Add to timeline"}">${onT?"✓":"＋"}</button></div>`;};
   const onList=board.length?board.map(e=>pickRow(e,true)).join(""):`<div class="hint">Nothing on the timeline yet — add events below.</div>`;
   const offList=off.length?off.map(e=>pickRow(e,false)).join(""):`<div class="hint">Every event is on the timeline.</div>`;
   const center=board.length?tbCenterHTML(board):`<div class="empty" style="padding:70px 20px"><div class="big">📜</div><h3>Your timeline is empty</h3><p>Add events from the left, or make a new timeline-only event.</p></div>`;
   const selEv=u.tlSel?u.events.find(e=>e.id===u.tlSel):null;const involved=selEv?(selEv.chars||[]):[];const refDate=selEv?selEv.date:u.present;
   const chars=[...u.characters].sort((a,b)=>(involved.includes(a.id)?0:1)-(involved.includes(b.id)?0:1));
-  const rows=chars.length?chars.map(ch=>{const inv=involved.includes(ch.id);const ag=(ch.birthday&&ch.birthday.d!=null)?ageAt(ch.birthday,refDate):null;
-    const agStr=!ag?"—":ag.born?ag.y+" "+yearWord(ag.y):"not born";
+  const rows=chars.length?chars.map(ch=>{const inv=involved.includes(ch.id);const ag=(ch.birthday&&ch.birthday.d!=null)?ageLabel(ch.birthday,refDate):null;
+    const agStr=!ag?"—":ag.born?ag.n+" "+ag.unit:"not born";
     return `<div class="tb-crow ${inv?"inv":""}" data-act="open-char" data-id="${ch.id}"><span class="ro-dot" style="background:${ch.color};width:12px;height:12px"></span><span style="flex:1;font-weight:700;font-size:14px">${esc(ch.name||"Unnamed")}${inv?' <span class="tb-inv">· in this event</span>':""}</span><span class="tb-age ${selEv?"":"muted"}">${agStr}</span></div>`;}).join(""):`<div class="hint">No characters yet.</div>`;
   const rightHead=selEv?`<div class="tb-selhead">${selEv.icon||"✦"} ${esc(selEv.title)}<span>ages on ${esc(dtShort(selEv.date))}</span></div>`:`<div class="tb-selhead">🧝 Everyone<span>ages on the present day</span></div>`;
   return `<div class="cal-top"><div class="cal-title">📜 Timeline<small>A vertical ruler of moments — scroll up &amp; down through time</small></div></div>
     <div class="tt-layout">
       <div class="tt-side"><button class="btn sm sky" data-act="tb-new" style="width:100%;justify-content:center;margin-bottom:12px">➕ New timeline event</button>
+        <div class="tt-sh">🧵 Filter by sequence</div>${seqSel}
         <div class="tt-sh">📌 On the timeline</div><div class="tt-list">${onList}</div>
         <div class="tt-sh" style="margin-top:16px">✦ Add from all events</div><div class="tt-list">${offList}</div></div>
       <div class="tt-center card">${center}</div>
@@ -1091,7 +1174,7 @@ document.addEventListener("click",e=>{
     case "new-universe":openUni();break;
     case "edit-universe":openUni(id);break;
     case "open-universe":state.activeId=id;A().tab="calendar";A().charView=null;save();render();break;
-    case "tab":A().tab=D.tab;A().charView=null;if(D.tab==="timeline")tlLastScroll=null;save();render();break;
+    case "tab":A().tab=D.tab;A().charView=null;A().worldPanel="main";if(D.tab==="timeline")tlLastScroll=null;save();render();break;
     case "calmode":A().mode=D.mode;save();render();break;
     case "cal-prev":calNav(-1);break;
     case "cal-next":calNav(1);break;
@@ -1108,7 +1191,7 @@ document.addEventListener("click",e=>{
     case "tl-add":openEventEdit(null,{date:{y:A().cursor.y,m:+D.m,d:1},timeline:D.tl});break;
     case "tb-toggle":{const ev=A().events.find(x=>x.id===id);ev.onTimeline=!ev.onTimeline;if(ev.onTimeline&&!A().tlSel)A().tlSel=ev.id;if(!ev.onTimeline&&A().tlSel===ev.id)A().tlSel=null;save();render();break;}
     case "tb-goto":{A().tlSel=id;tlScrollReq={mode:"event",id};save();render();break;}
-    case "tb-new":openEventEdit(null,{onTimeline:true,inCalendar:false,date:{...A().cursor}});break;
+    case "tb-new":openEventEdit(null,{onTimeline:true,inCalendar:false,date:{...A().cursor},timeline:A().tlSeqFilter||undefined});break;
     case "new-character":{const ch=newCharacter("");A().characters.push(ch);A().charView=ch.id;A().tab="characters";save();render();focusName();break;}
     case "open-char":{closeAllOv();A().charView=id;A().tab="characters";save();render();window.scrollTo(0,0);break;}
     case "back-chars":A().charView=null;save();render();break;
@@ -1118,6 +1201,16 @@ document.addEventListener("click",e=>{
     case "edit-meta":openChar(A().charView);break;
     case "edit-fields":openFields();break;
     case "open-cal":openCal();break;
+    case "open-schedule":A().worldPanel="schedule";save();render();break;
+    case "world-main":A().worldPanel="main";save();render();break;
+    case "sched-new":schedNew();break;
+    case "sched-select":A().activeSchedule=id;save();render();break;
+    case "sched-rename":{const s=A().schedules.find(x=>x.id===id);const n=prompt("Rename schedule:",s.name);if(n!=null){s.name=n.trim()||s.name;save();render();}break;}
+    case "sched-del":{if(confirm("Delete this schedule?")){A().schedules=A().schedules.filter(x=>x.id!==id);A().activeSchedule=A().schedules[0]?A().schedules[0].id:null;save();render();}break;}
+    case "sched-addcol":{const s=curSched();s.columns.push("New column");save();render();break;}
+    case "sched-addrow":{const s=curSched();s.rows.push("New row");save();render();break;}
+    case "sched-delcol":{const s=curSched();if(s.columns.length>1){schedShiftCells(s,"col",+D.i);s.columns.splice(+D.i,1);save();render();}break;}
+    case "sched-delrow":{const s=curSched();if(s.rows.length>1){schedShiftCells(s,"row",+D.i);s.rows.splice(+D.i,1);save();render();}break;}
     case "set-category":setCategory();break;
     case "add-question":addCharQuestion();break;
     case "del-q":delQ(D.cid,D.qid,D.kind);break;
@@ -1135,13 +1228,35 @@ document.addEventListener("click",e=>{
 function curChar(){return A().characters.find(c=>c.id===A().charView);}
 function focusName(){focusSel=".editable-name";}
 document.addEventListener("input",e=>{if(e.target.id==="monthNote"){A().monthNotes[e.target.dataset.key]=e.target.value;save();}
-  else if(e.target.id==="charSearch"){charQuery=e.target.value;focusSel="#charSearch";render();}});
+  else if(e.target.id==="charSearch"){charQuery=e.target.value;focusSel="#charSearch";render();}
+  else if(e.target.id==="uniSearch"){uniQuery=e.target.value;focusSel="#uniSearch";render();}
+  else if(e.target.classList&&e.target.classList.contains("qv")&&e.target.dataset&&e.target.dataset.edit){showAc(e.target);}});
 document.addEventListener("focusout",e=>{const el=e.target.closest("[data-edit]");if(!el)return;
   const ch=A()&&A().characters.find(c=>c.id===el.dataset.cid);if(!ch)return;const val=el.innerText.trim();
   if(el.dataset.edit==="name")ch.name=val;
   else if(el.dataset.edit==="field")ch.values[el.dataset.fid]=val;
   else if(el.dataset.edit==="extra"){const f=ch.extraFields.find(x=>x.id===el.dataset.fid);if(f)f.value=val;}
-  save();});
+  save();hideAc();});
+let acEl=null;
+function acValues(el){const ch=curChar();if(!ch)return[];const kind=el.dataset.edit,fid=el.dataset.fid;const set=new Set();
+  A().characters.forEach(c=>{if(kind==="field"){const v=(c.values||{})[fid];if(v)set.add(v);}else if(kind==="extra"){const cur=ch.extraFields.find(f=>f.id===fid);if(cur)(c.extraFields||[]).forEach(f=>{if(f.label===cur.label&&f.value)set.add(f.value);});}});
+  return [...set];}
+function showAc(el){if(!el||el.dataset.edit==="name"){hideAc();return;}acEl=el;const cur=el.innerText.trim(),q=cur.toLowerCase();
+  const vals=acValues(el).filter(v=>v.toLowerCase()!==q&&(!q||v.toLowerCase().includes(q))).slice(0,20);
+  const p=$("#acPop");if(!vals.length){hideAc();return;}const r=el.getBoundingClientRect();
+  p.innerHTML=`<div class="ac-head">existing answers</div>`+vals.map(v=>`<div class="ac-item" data-acv="${esc(v)}">${esc(v)}</div>`).join("");
+  p.style.left=Math.max(6,Math.min(r.left,window.innerWidth-260))+"px";p.style.top=(r.bottom+4)+"px";p.style.minWidth=Math.min(Math.max(r.width,150),260)+"px";p.style.display="block";}
+function hideAc(){const p=$("#acPop");if(p)p.style.display="none";acEl=null;}
+document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.closest(".qv[data-edit]");if(el)showAc(el);else if(!(e.target.closest&&e.target.closest("#acPop")))hideAc();});
+window.addEventListener("scroll",()=>hideAc(),true);
+$("#acPop").addEventListener("mousedown",e=>{const it=e.target.closest(".ac-item");if(!it||!acEl)return;e.preventDefault();const v=it.dataset.acv,el=acEl,ch=curChar();
+  if(el.dataset.edit==="field")ch.values[el.dataset.fid]=v;else{const f=ch.extraFields.find(x=>x.id===el.dataset.fid);if(f)f.value=v;}
+  save();hideAc();render();});
+document.addEventListener("focusout",e=>{if(!A())return;const s=curSched();if(!s)return;const d=e.target.dataset||{};
+  if(d.sccol!=null)s.columns[+d.sccol]=e.target.innerText.trim()||"Column";
+  else if(d.scrow!=null)s.rows[+d.scrow]=e.target.innerText.trim()||"Row";
+  else if(d.sccell!=null)s.cells[d.sccell]=e.target.innerText.trim();
+  else return;save();});
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape")closeAllOv();
   if(e.key==="Tab"){const t=e.target;
@@ -1157,7 +1272,9 @@ function calNav(dir){const u=A();const mode=u.mode;
   else u.cursor=addDays(u.cursor,dir);
   clampCursor();save();render();}
 document.addEventListener("change",e=>{if(e.target.id==="yearJump"){const y=parseInt(e.target.value,10);if(!isNaN(y)){A().cursor.y=y;clampCursor();save();render();}}
-  else if(e.target.id==="charSortSel"){const v=e.target.value;if(v==="__add"){startReorder(null);}else{A().charSort=v;save();render();}}});
+  else if(e.target.id==="charSortSel"){const v=e.target.value;if(v==="__add"){startReorder(null);}else{A().charSort=v;save();render();}}
+  else if(e.target.id==="tlSeqFilter"){A().tlSeqFilter=e.target.value||null;A().tlSel=null;save();render();}
+  else if(e.target.id==="calAgeMode"){captureCal();renderAgeExtra();}});
 
 /* personal-question drag reorder */
 let pqDrag=null;
@@ -1229,7 +1346,8 @@ let tlEditId=null,tlColor=PALETTE[1].c;
 function addTimeline(){openTimeline(null);}
 function editTimeline(id){openTimeline(id);}
 function openTimeline(id){tlEditId=id||null;const tl=id?tlOf(id):null;
-  $("#tlTitle").innerHTML=tl?"🧵 Edit timeline":"🧵 New timeline";
+  $("#tlTitle").innerHTML=tl?"🧵 Edit sequence":"🧵 New sequence";
+  $("#tlInYear").classList.toggle("on",tl?tl.inYear!==false:true);$("#tlInTl").classList.toggle("on",tl?tl.inTimeline!==false:true);
   $("#tlName").value=tl?tl.name:"";$("#tlEmoji").value=tl?(tl.emoji||"🧵"):"🧵";
   tlColor=tl?tl.color:randCol();
   $("#tlSwatch").innerHTML=PALETTE.map(p=>`<div class="swatch ${p.c===tlColor?"sel":""}" data-col="${p.c}" style="background:${p.c}"></div>`).join("");
@@ -1239,14 +1357,16 @@ function openTimeline(id){tlEditId=id||null;const tl=id?tlOf(id):null;
   $("#tlEnd").value=tl&&tl.endYear!=null?tl.endYear:"";
   $("#tlDelete").style.display=tl?"inline-flex":"none";openOv("ovTl");setTimeout(()=>$("#tlName").focus(),60);}
 $("#tlSwatch").addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(!b)return;tlColor=b.dataset.col;$$("#tlSwatch .swatch").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");});
-$("#tlSave").onclick=()=>{const name=$("#tlName").value.trim();if(!name){toast("Name the timeline");return;}
+$("#tlInYear").addEventListener("click",()=>$("#tlInYear").classList.toggle("on"));
+$("#tlInTl").addEventListener("click",()=>$("#tlInTl").classList.toggle("on"));
+$("#tlSave").onclick=()=>{const name=$("#tlName").value.trim();if(!name){toast("Name the sequence");return;}
   const sv=$("#tlStart").value,ev=$("#tlEnd").value;
-  const data={name,emoji:$("#tlEmoji").value.trim()||"🧵",color:tlColor,startYear:sv===""?null:+sv,endYear:ev===""?null:+ev};
+  const data={name,emoji:$("#tlEmoji").value.trim()||"🧵",color:tlColor,startYear:sv===""?null:+sv,endYear:ev===""?null:+ev,inYear:$("#tlInYear").classList.contains("on"),inTimeline:$("#tlInTl").classList.contains("on")};
   if(tlEditId)Object.assign(tlOf(tlEditId),data);else A().timelines.push(Object.assign({id:uid()},data));
-  save();closeOv("ovTl");render();toast(tlEditId?"Timeline updated":"Timeline added 🧵");};
-$("#tlDelete").onclick=()=>{const u=A();if(u.timelines.length<=1){toast("Keep at least one timeline");return;}
+  save();closeOv("ovTl");render();toast(tlEditId?"Sequence updated":"Sequence added 🧵");};
+$("#tlDelete").onclick=()=>{const u=A();if(u.timelines.length<=1){toast("Keep at least one sequence");return;}
   const n=u.events.filter(e=>e.timeline===tlEditId).length;
-  if(confirm(`Delete this timeline for good?${n?` Its ${n} event(s) will move to “${u.timelines.find(t=>t.id!==tlEditId).name}”.`:""}`)){
+  if(confirm(`Delete this sequence for good?${n?` Its ${n} event(s) will move to “${u.timelines.find(t=>t.id!==tlEditId).name}”.`:""}`)){
     const fb=u.timelines.find(t=>t.id!==tlEditId).id;u.events.forEach(e=>{if(e.timeline===tlEditId)e.timeline=fb;});
     u.timelines=u.timelines.filter(t=>t.id!==tlEditId);save();closeOv("ovTl");render();}};
 
@@ -1360,7 +1480,7 @@ function refreshCharBox(){const img=$("#cBoxImg"),inp=$("#cEmojiInput");
   else{img.style.display="none";inp.style.display="block";$("#cImgClear").style.display="none";}}
 function openChar(id){chEditId=id;const ch=A().characters.find(x=>x.id===id);if(!ch)return;
   $("#cName").value=ch.name||"";$("#cColor").value=ch.color;chEmoji=ch.emoji||"";chAvatar=ch.avatar||null;$("#cEmojiInput").value=chAvatar?"":chEmoji;
-  $("#cCategory").value=ch.category||"";$("#catList").innerHTML=[...new Set(A().characters.map(c=>c.category).filter(Boolean))].map(c=>`<option value="${esc(c)}"></option>`).join("");
+  $("#cCategory").value=(ch.categories||[]).join(", ");$("#catList").innerHTML=[...new Set(A().characters.flatMap(c=>c.categories||[]))].map(c=>`<option value="${esc(c)}"></option>`).join("");
   const bd=ch.birthday||{d:"",m:0,y:""};$("#cbDay").value=bd.d??"";fillMonthSelect($("#cbMonth"),bd.m||0);$("#cbYear").value=bd.y??"";
   const dd=ch.death||{d:"",m:0,y:""};$("#cdDay").value=dd.d??"";fillMonthSelect($("#cdMonth"),dd.m||0);$("#cdYear").value=dd.y??"";
   $("#chDelete").style.display="inline-flex";refreshCharBox();openOv("ovChar");}
@@ -1368,15 +1488,15 @@ $("#cEmojiInput").addEventListener("input",e=>{chEmoji=e.target.value.trim();if(
 $("#cImgBtn").onclick=()=>pickImage(d=>{chAvatar=d;refreshCharBox();},600);
 $("#cImgClear").onclick=()=>{chAvatar=null;$("#cEmojiInput").value=chEmoji;refreshCharBox();};
 $("#chSave").onclick=()=>{const ch=A().characters.find(x=>x.id===chEditId);if(!ch)return;
-  ch.name=$("#cName").value.trim();ch.color=$("#cColor").value;ch.emoji=chEmoji;ch.avatar=chAvatar;ch.category=$("#cCategory").value.trim();
+  ch.name=$("#cName").value.trim();ch.color=$("#cColor").value;ch.emoji=chEmoji;ch.avatar=chAvatar;ch.categories=$("#cCategory").value.split(",").map(s=>s.trim()).filter(Boolean);
   const bd=+$("#cbDay").value,by=$("#cbYear").value;ch.birthday=bd?{d:bd,m:+$("#cbMonth").value,y:by===""?null:+by}:null;
   const dd=+$("#cdDay").value,dy=$("#cdYear").value;ch.death=dd?{d:dd,m:+$("#cdMonth").value,y:dy===""?null:+dy}:null;
   save();closeOv("ovChar");render();toast("Saved ✓");};
 $("#chDelete").onclick=()=>{if(confirm("Delete this character?")){A().characters=A().characters.filter(x=>x.id!==chEditId);A().charView=null;save();closeOv("ovChar");render();}};
 
-function setCategory(){const ch=curChar();const ex=[...new Set(A().characters.map(c=>c.category).filter(Boolean))];
-  const v=prompt("Category / group for "+(ch.name||"this character")+(ex.length?"\n\nAlready used: "+ex.join(", "):""),ch.category||"");
-  if(v==null)return;ch.category=v.trim();save();render();toast(ch.category?'Added to "'+ch.category+'" 🏷':"Category cleared");}
+function setCategory(){const ch=curChar();const ex=[...new Set(A().characters.flatMap(c=>c.categories||[]))];
+  const v=prompt("Categories for "+(ch.name||"this character")+" — separate with commas"+(ex.length?"\n\nAlready used: "+ex.join(", "):""),(ch.categories||[]).join(", "));
+  if(v==null)return;ch.categories=v.split(",").map(s=>s.trim()).filter(Boolean);save();render();toast("Categories updated 🏷");}
 function addCharQuestion(){const label=prompt("New question label (just for this character):","");if(label==null)return;
   const ch=curChar();const id="x"+uid();ch.extraFields.push({id,label:label.trim()||"New question",type:"textarea",value:""});
   ch.fieldOrder=orderedQuestions(ch).map(q=>q.id);save();render();}
@@ -1396,6 +1516,7 @@ function delFolder(fid){const ch=curChar();if(ch.noteFolders.length<=1){toast("K
   const msg=folder.notes.length?`Delete "${folder.name}"? Its ${folder.notes.length} note(s) will move to "${other.name}" (nothing is lost).`:`Delete "${folder.name}"?`;
   if(confirm(msg)){other.notes.push(...folder.notes);ch.noteFolders=ch.noteFolders.filter(f=>f.id!==fid);ch.activeFolder=other.id;save();render();}}
 function renameFolder(fid){const ch=curChar();const f=ch.noteFolders.find(x=>x.id===fid);const name=prompt("Rename folder:",f.name);if(name==null)return;f.name=name.trim()||f.name;save();render();}
+function delNote(fid,nid){if(!confirm("Delete this note?"))return;const ch=curChar();const f=ch.noteFolders.find(x=>x.id===fid);if(f)f.notes=f.notes.filter(n=>n.id!==nid);save();render();toast("Note deleted");}
 function moveNote(fromFid,nid,toFid){if(fromFid===toFid)return;const ch=curChar();const from=ch.noteFolders.find(f=>f.id===fromFid),to=ch.noteFolders.find(f=>f.id===toFid);if(!from||!to)return;const i=from.notes.findIndex(n=>n.id===nid);if(i<0)return;const[n]=from.notes.splice(i,1);to.notes.push(n);ch.activeFolder=to.id;save();render();toast('Moved to "'+to.name+'"');}
 let noteCtx=null;
 function openNote(fid,nid){$("#ovNote .rte-tools").innerHTML=RTE_BTNS;noteCtx={fid,nid};const ch=curChar();const folder=ch.noteFolders.find(f=>f.id===fid);
@@ -1431,13 +1552,20 @@ let calDraft=null;
 function openCal(){calDraft=JSON.parse(JSON.stringify(CAL()));
   $("#calYearName").value=calDraft.yearName;$("#calMonthName").value=calDraft.monthName;$("#calEra").value=calDraft.era;$("#calSeasonTerm").value=calDraft.seasonTerm;
   $("#calWeekdays").value=calDraft.weekdays.join(", ");$("#seasonLabel").textContent=(calDraft.seasonTerm||"Season")+"s";$("#monthsLabel").textContent=(calDraft.monthName||"Month")+"s & their lengths";
+  $("#calAgeMode").value=calDraft.ageMode||"years";renderAgeExtra();
   renderMonthRows();renderSeasonRows();openOv("ovCal");}
+function renderAgeExtra(){const mode=$("#calAgeMode").value;let h="";
+  if(mode==="everyN")h=`<div style="display:flex;align-items:center;gap:8px"><input id="calAgeN" type="number" min="1" value="${calDraft.ageN||2}" style="width:80px" /><span class="hint">years per age-up</span></div>`;
+  else if(mode==="seasons")h=`<select id="calAgeSeason">${(calDraft.seasons||[]).map(s=>`<option value="${esc(s.name)}" ${calDraft.ageSeason===s.name?"selected":""}>${esc(s.name)}</option>`).join("")||`<option>Add a season first</option>`}</select>`;
+  else h=`<span class="hint" style="align-self:center">${mode==="months"?"Shows total months lived":"Standard years"}</span>`;
+  $("#calAgeExtra").innerHTML=h;}
 function renderMonthRows(){$("#monthRows").innerHTML=calDraft.months.map((m,i)=>`<div class="mrow"><span class="idx">${i+1}</span><input class="nm" data-mi="${i}" value="${esc(m.name)}" placeholder="Name" /><input class="dd" type="number" min="1" max="99" data-mdi="${i}" value="${m.days}" /><button class="btn icon sm ghost" data-delm="${i}">🗑</button></div>`).join("");}
 function renderSeasonRows(){$("#seasonRows").innerHTML=calDraft.seasons.map((s,si)=>`<div class="seasonrow"><input class="snm" data-si="${si}" value="${esc(s.name)}" placeholder="Name" /><input type="color" data-sc="${si}" value="${s.color}" style="width:44px;flex:none" /><div style="display:flex;gap:4px;flex-wrap:wrap">${calDraft.months.map((m,mi)=>`<span class="mtoggle ${s.months.includes(mi)?"on":""}" data-sm="${si}" data-mm="${mi}">${mi+1}</span>`).join("")}</div><button class="btn icon sm ghost" data-dels="${si}">🗑</button></div>`).join("");}
 function captureCal(){calDraft.yearName=$("#calYearName").value.trim()||"Year";calDraft.monthName=$("#calMonthName").value.trim()||"Month";calDraft.era=$("#calEra").value.trim();calDraft.seasonTerm=$("#calSeasonTerm").value.trim()||"Season";
   const wd=$("#calWeekdays").value.split(",").map(s=>s.trim()).filter(Boolean);calDraft.weekdays=wd.length?wd:["Day"];
   $$("#monthRows .nm").forEach(el=>{calDraft.months[+el.dataset.mi].name=el.value.trim()||"Month";});$$("#monthRows .dd").forEach(el=>{calDraft.months[+el.dataset.mdi].days=Math.max(1,+el.value||1);});
-  $$("#seasonRows .snm").forEach(el=>{calDraft.seasons[+el.dataset.si].name=el.value.trim()||"Season";});$$("#seasonRows [data-sc]").forEach(el=>{calDraft.seasons[+el.dataset.sc].color=el.value;});}
+  $$("#seasonRows .snm").forEach(el=>{calDraft.seasons[+el.dataset.si].name=el.value.trim()||"Season";});$$("#seasonRows [data-sc]").forEach(el=>{calDraft.seasons[+el.dataset.sc].color=el.value;});
+  calDraft.ageMode=$("#calAgeMode").value;if($("#calAgeN"))calDraft.ageN=Math.max(1,+$("#calAgeN").value||2);if($("#calAgeSeason"))calDraft.ageSeason=$("#calAgeSeason").value;}
 $("#monthRows").addEventListener("click",e=>{const b=e.target.closest("[data-delm]");if(!b)return;if(calDraft.months.length<=1){toast("Need at least one "+calDraft.monthName.toLowerCase());return;}captureCal();const idx=+b.dataset.delm;calDraft.months.splice(idx,1);calDraft.seasons.forEach(s=>{s.months=s.months.filter(m=>m!==idx).map(m=>m>idx?m-1:m);});renderMonthRows();renderSeasonRows();});
 $("#addMonthBtn").onclick=()=>{captureCal();calDraft.months.push({name:"New "+calDraft.monthName,days:30});renderMonthRows();renderSeasonRows();};
 $("#seasonRows").addEventListener("click",e=>{const tog=e.target.closest("[data-sm]");if(tog){const si=+tog.dataset.sm,mm=+tog.dataset.mm;const arr=calDraft.seasons[si].months;const idx=arr.indexOf(mm);if(idx>=0)arr.splice(idx,1);else arr.push(mm);tog.classList.toggle("on");return;}const del=e.target.closest("[data-dels]");if(del){captureCal();calDraft.seasons.splice(+del.dataset.dels,1);renderSeasonRows();}});
@@ -1467,6 +1595,8 @@ function makeSample(){const u=newUniverse("The Shattered Isles","Where the twin 
     {id:uid(),title:"The Hollow goes quiet",cat:"Mystery",icon:"🌙",color:PALETTE[2].c,timeline:tMain,date:{y:1042,m:4,d:9},time:null,end:null,endTime:null,chars:[c3],body:"Not a single sprite has been seen for three days."}];
   u.events.forEach((e,i)=>{e.inCalendar=true;e.onTimeline=i<3;});
   u.monthNotes[`1042-2`]="Tensions rising before the festival. Someone is watching Seraphina.";
+  u.characters[0].categories=["Main Character","Nightbloom family"];u.characters[1].categories=["Main Character"];u.characters[2].categories=["Comic relief"];
+  u.schedules=[{id:uid(),name:"Seraphina's school week",columns:[...cal.weekdays],rows:["Star-lore","Herblore","Break","Duel practice"],cells:{"0|0":"Twin-moon charts","1|0":"Potions","2|1":"Wildwood walk","0|3":"Blade forms","3|3":"Sparring"}}];u.activeSchedule=u.schedules[0].id;
   state.universes.push(u);state.activeId=u.id;migrate();save();render();toast("Sample world created! Try the Year view 🧵");}
 
 /* ============ BOOT ============ */
